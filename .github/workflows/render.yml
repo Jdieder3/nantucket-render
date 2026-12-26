@@ -1,0 +1,28 @@
+name: render
+on:
+  push:
+    branches: [main]
+    paths: [go.txt]
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      jobs: ${{ steps.p.outputs.jobs }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "plan.txt", sparse-checkout-cone-mode: false }
+      - id: p
+        run: echo "jobs=$(awk '{print $1}' plan.txt | sort -un | paste -sd, | sed 's/^/[/;s/$/]/')" >> "$GITHUB_OUTPUT"
+  draw:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        n: ${{ fromJson(needs.plan.outputs.jobs) }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./job.sh ${{ matrix.n }}

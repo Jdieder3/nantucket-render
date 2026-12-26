@@ -1,5 +1,5 @@
 #!/bin/bash
-# job.sh n : renders the pieces of the film that plan.txt gives to job n, two at a time, and pushes each one as soon as it is done
+# job.sh n : renders the pieces of the film that plan.txt gives to job n, one per core, and pushes each one as soon as it is done
 set -u; N=$1; ROOT=$PWD; B=out/$(sed -n 1p go.txt)/$N
 grep -m1 "model name" /proc/cpuinfo; nproc; free -m | head -2
 BIN=nb_v3; echo "using $BIN" # the same program everywhere, so every piece matches the next one to the last bit
@@ -14,4 +14,4 @@ one(){ # id first count warm
  [ "$c" = "$3" ] || { echo "BAD $1"; return 1; }
  ( flock 9; cp seg/$1.tmp.mp4 $O/$1.mp4; cd $O; git add $1.mp4; git commit -qm "$1"; for k in 1 2 3 4 5; do git push -q origin "HEAD:refs/heads/$B" && break; sleep $((k*5)); done ) 9>$W/push.lock; }
 lane(){ while read -r id f c w; do mkdir $W/lock/$id 2>/dev/null || continue; one $id $f $c $w || { one $id $f $c $w || echo "GAVE UP $id"; }; done < $W/q.txt; }
-lane & lane & wait; ls -la $O
+for k in $(seq $(nproc)); do lane & done; wait; ls -la $O

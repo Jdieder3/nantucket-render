@@ -2,9 +2,9 @@
 # job.sh n : renders the pieces of the film that plan.txt gives to job n, one per core, and pushes each one as soon as it is done
 set -u; N=$1; ROOT=$PWD; B=out/$(sed -n 1p go.txt)/$N
 grep -m1 "model name" /proc/cpuinfo; nproc; free -m | head -2
-BIN=nb_v3; echo "using $BIN" # the same program everywhere, so every piece matches the next one to the last bit
+BIN=nb_v14; echo "using $BIN" # the same program everywhere, so every piece matches the next one to the last bit
 command -v ffmpeg >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg >/dev/null; }
-W=$RUNNER_TEMP/w; mkdir -p $W/seg $W/lock; cat a/p.* | xz -dc -T2 | tar xf - -C $W; [ -d b ] && cp -r b/. $W/; cp $BIN $W/nbfinal; chmod +x $W/nbfinal; cp list.txt $W/
+W=$RUNNER_TEMP/w; mkdir -p $W/seg $W/lock; cat a/p.* | xz -dc -T2 | tar xf - -C $W; [ -d b ] && cp -r b/. $W/; cat c/p.* | xz -dc -T2 | tar xf - -C $W; cp $BIN $W/nbfinal; chmod +x $W/nbfinal; cp list.txt $W/
 awk -v n=$N '$1==n{print $2,$3,$4,$5}' plan.txt > $W/q.txt; cat $W/q.txt
 git config user.name render; git config user.email render@users.noreply.github.com
 O=$RUNNER_TEMP/o; git worktree add --orphan -b "$B" $O 2>/dev/null || { git worktree add --detach $O; cd $O; git checkout --orphan "$B"; git rm -rfq .; cd $ROOT; }

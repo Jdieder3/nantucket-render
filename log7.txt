@@ -100,3 +100,13 @@ Fra:1 Mem:1555.73M (Peak 1816.72M) | Time:00:45.00 | Remaining:00:42.36 | Mem:10
 Fra:1 Mem:1555.73M (Peak 1816.72M) | Time:00:53.40 | Remaining:00:33.83 | Mem:1072.15M, Peak:1205.19M | Scene, ViewLayer | Sample 96/160
 Fra:1 Mem:1555.73M (Peak 1816.72M) | Time:01:01.78 | Remaining:00:25.34 | Mem:1072.15M, Peak:1205.19M | Scene, ViewLayer | Sample 112/160
 Fra:1 Mem:1555.73M (Peak 1816.72M) | Time:01:10.21 | Remaining:00:16.89 | Mem:1072.15M, Peak:1205.19M | Scene, ViewLayer | Sample 128/160
+Fra:1 Mem:1555.73M (Peak 1816.72M) | Time:01:18.51 | Remaining:00:08.42 | Mem:1072.15M, Peak:1205.19M | Scene, ViewLayer | Sample 144/160
+Fra:1 Mem:1567.07M (Peak 1816.72M) | Time:01:28.65 | Mem:1072.15M, Peak:1205.19M | Scene, ViewLayer | Sample 160/160
+Fra:1 Mem:1567.07M (Peak 1816.72M) | Time:01:28.65 | Mem:1072.15M, Peak:1205.19M | Scene, ViewLayer | Finished
+Saved: '/home/runner/work/_temp/out/h5.exr'
+Time: 01:28.68 (Saving: 00:00.02)
+
+[93 s] h5 rendered in 89 s 0.16 MB
+
+Blender quit
+exit 0 after 96 s

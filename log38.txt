@@ -433,3 +433,13 @@ Fra:1 Mem:250.83M (Peak 250.83M) | Time:00:00.00 | Mem:188.52M, Peak:188.52M | S
 Fra:1 Mem:250.83M (Peak 250.83M) | Time:00:00.00 | Mem:188.52M, Peak:188.52M | Scene, ViewLayer | Updating Device | Writing constant memory
 Fra:1 Mem:250.83M (Peak 250.83M) | Time:00:00.00 | Mem:188.52M, Peak:188.52M | Scene, ViewLayer | Sample 0/48
 Fra:1 Mem:250.83M (Peak 250.83M) | Time:00:00.99 | Remaining:00:46.61 | Mem:188.52M, Peak:188.52M | Scene, ViewLayer | Sample 1/48
+Fra:1 Mem:250.83M (Peak 250.83M) | Time:00:31.18 | Remaining:00:15.59 | Mem:188.52M, Peak:188.52M | Scene, ViewLayer | Sample 32/48
+Fra:1 Mem:278.96M (Peak 321.15M) | Time:00:45.38 | Mem:188.52M, Peak:188.52M | Scene, ViewLayer | Sample 48/48
+Fra:1 Mem:278.96M (Peak 321.15M) | Time:00:45.38 | Mem:188.52M, Peak:188.52M | Scene, ViewLayer | Finished
+Saved: '/home/runner/work/_temp/out/b0294.exr'
+Time: 00:45.43 (Saving: 00:00.05)
+
+[600 s] b0294 rendered in 45 s 0.27 MB
+
+Blender quit
+exit 0 after 602 s

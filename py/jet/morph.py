@@ -1,0 +1,35 @@
+"""the base head pushed, pulled and aged until it is Jethroe. all numbers in metres, on the base mesh, symmetric unless it says otherwise"""
+import numpy as np
+EYE=np.array([.0329,-.1218,1.5737]);ER=.01198;EK=1.13                    # his eyes, and how much larger than anybody's they are
+def g(v,c,r):return np.exp(-(((v-np.array(c))/np.array(r))**2).sum(1))
+def both(v,c,r):
+    c=np.array(c,float);return g(v,c,r),g(v,c*np.array([-1,1,1]),r)
+def push(v,c,r,d):
+    a,b=both(v,c,r);d=np.array(d,float);return v+a[:,None]*d+b[:,None]*d*np.array([-1,1,1])
+def push1(v,c,r,d):return v+g(v,c,r)[:,None]*np.array(d,float)
+def grow(v,c,r,s):
+    """scale a region about its own middle"""
+    c=np.array(c,float);s=np.array(s,float)
+    if abs(c[0])<1e-6:return v+(v-c)*(s-1)*g(v,c,r)[:,None]
+    a,b=both(v,c,r);c2=c*np.array([-1,1,1]);return v+(v-c)*(s-1)*a[:,None]+(v-c2)*(s-1)*b[:,None]
+def ss(a,b,x):t=np.clip((x-a)/(b-a),0,1);return t*t*(3-2*t)
+def jethroe(v):
+    v=v.astype(np.float64).copy()
+    # nose: a proper one. long, a bump on it, round at the end, wide at the sides
+    v=grow(v,(0,-.150,1.540),(.026,.030,.024),(1.26,1.0,1.10))
+    v=push1(v,(0,-.166,1.538),(.013,.016,.012),(0,-.0070,-.0015));v=push1(v,(0,-.150,1.566),(.010,.014,.012),(0,-.0042,0));v=push(v,(.0155,-.146,1.529),(.008,.012,.008),(.0022,-.001,.0002))
+    # brow: heavy, low, a bit of a shelf. temples in
+    v=grow(v,EYE,(.021,.022,.0155),(EK,EK,EK));v=push(v,(.027,-.140,1.5965),(.020,.018,.0085),(.0005,-.0032,-.0002));v=push1(v,(0,-.142,1.593),(.012,.016,.010),(0,-.0020,-.0004));v=push(v,(.066,-.095,1.612),(.016,.030,.024),(-.0030,0,0))
+    # cheekbones, hollows, jaw, chin
+    v=push(v,(.056,-.108,1.548),(.018,.026,.014),(.0042,-.0040,.0005));v=push(v,(.040,-.128,1.536),(.017,.018,.013),(.0012,-.0030,.0004));v=push(v,(.060,-.058,1.478),(.022,.036,.026),(.0048,-.001,-.001));v=push1(v,(0,-.142,1.463),(.026,.020,.014),(0,-.0075,-.0040));v=push(v,(.020,-.138,1.462),(.014,.018,.013),(.004,-.003,-.001))
+    # ears: out and big
+    v=grow(v,(.083,-.040,1.570),(.015,.050,.056),(1.40,1.12,1.14));v=push(v,(.086,-.026,1.572),(.011,.030,.040),(.0045,-.002,0))
+    # bags, and the fold beside the nose
+    v=push(v,(.031,-.134,1.5545),(.013,.012,.0042),(0,-.0014,-.0004));v=push(v,(.032,-.134,1.5475),(.015,.012,.0030),(0,.0010,0));v=push(v,(.0335,-.138,1.520),(.0055,.014,.016),(.0008,.0022,0));v=push(v,(.043,-.130,1.525),(.010,.014,.016),(.0012,-.0026,.0004))
+    # neck like a fence post
+    k=ss(1.37,1.42,v[:,2])*(1-ss(1.47,1.53,v[:,2]));c=np.stack([0*k,-.018+0*k],1);v[:,:2]+=(v[:,:2]-c)*(k*.13)[:,None]
+    return v
+HP=np.array([0.,-.018,1.462])                                       # where the skull sits on him
+def bighead(v,s=1.13):
+    """everything above the collar a little larger than life"""
+    k=ss(1.40,1.475,v[:,2]);return v+(v-HP)*((s-1)*k)[:,None]

@@ -13,17 +13,17 @@ def scalp(b):
 def beard(b):
     """0..1 how thick it grows there"""
     x,y,z=np.abs(b[:,0]),b[:,1],b[:,2]
-    top=np.interp(x,[0,.026,.034,.044,.056,.064,.071,.080],[1.4925,1.4925,1.512,1.519,1.530,1.545,1.565,1.575])       # the line across the cheek
+    top=np.interp(x,[0,.026,.034,.044,.056,.064,.071,.080],[1.4958,1.4958,1.512,1.519,1.530,1.545,1.565,1.575])       # the line across the cheek
     w=ss(.004,-.004,z-top)*(1-ss(-.052,-.040,y))
     bot=np.interp(-y,[.04,.06,.09,.11,.13],[1.470,1.452,1.432,1.430,1.432]);w*=ss(-.006,.004,z-bot)
-    lip=ss(1.4870,1.4885,z)*ss(1.5125,1.5110,z)*ss(.0290,.0265,x)*(y<-.125);w*=1-lip
-    w=w*(1-.45*np.exp(-((x-.0170)/.005)**2-((z-1.4850)/.0050)**2)*(y<-.13))*(1+1.9*np.exp(-((z-1.4815)/.0085)**2)*ss(.030,.022,x)*(y<-.12))                                                 # the bare spots either side under the lip
+    lip=ss(1.4918,1.4934,z)*ss(1.5125,1.5110,z)*ss(.0290,.0265,x)*(y<-.125);w*=1-lip
+    w=w*(1-.45*np.exp(-((x-.0170)/.005)**2-((z-1.4850)/.0050)**2)*(y<-.13))*(1+2.6*np.exp(-((z-1.4845)/.0090)**2)*ss(.034,.026,x)*(y<-.12))                                                 # the bare spots either side under the lip
     return np.clip(w,0,3)*(z<1.60)*(y>-.17)*(z>1.42)*(~onear(b))
 def tache(b):
     x,y,z=np.abs(b[:,0]),b[:,1],b[:,2];return ss(1.5095,1.5110,z)*ss(1.5225,1.5200,z+.20*np.clip(x-.018,0,.02))*ss(.0375,.0320,x)*(y<-.130)*(1-.55*np.exp(-(x/.0030)**2))
 def inside_mouth(b,n):
     """skin that looks backwards, or sits well behind the lips"""
-    x=np.abs(b[:,0]);yo=np.interp(x,[0,.018,.023,.026,.0305,.034],[-.150,-.147,-.142,-.138,-.136,-.133]);return (x<.034)&(b[:,2]>1.462)&(b[:,2]<1.535)&(b[:,1]<-.05)&(((n[:,1]>-.15)&(b[:,2]>1.488))|(b[:,1]>yo+.012))
+    x=np.abs(b[:,0]);yo=np.interp(x,[0,.018,.023,.026,.0305,.034],[-.150,-.147,-.142,-.138,-.136,-.133]);return (x<.036)&(b[:,2]>1.462)&(b[:,2]<1.535)&(b[:,1]<-.05)&(((n[:,1]>-.15)&(b[:,2]>1.488))|((n[:,1]>-.12)&(b[:,2]>1.468))|(b[:,1]>yo+.012))
 class Skin:
     """somewhere to plant things: positions come from the still head (his shape, big), masks from the base"""
     def __init__(s,b,v,q):

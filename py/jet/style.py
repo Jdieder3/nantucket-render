@@ -24,7 +24,7 @@ def mullet(S_,ng=950,m=20,seed=5):
 def whiskers(S_,ng=520,m=12,seed=9):
     """the beard: short on the cheek, a good four inches off the chin, wiry"""
     R=S_.plant(lambda b:beard(b),ng,seed);BL=[q for q in balls()];x,y,z=(R['b'][:,k] for k in range(3));ax=np.abs(x);sx=np.sign(x+1e-9);r=rnd(ng,4,seed+1)
-    chin=np.exp(-(ax/.034)**2)*ss(1.500,1.480,z);jaw=ss(1.515,1.480,z);L=.024+.026*jaw+.036*chin+.014*r[:,0];L*=ss(1.565,1.535,z)*.55+.45;under=ss(1.462,1.446,z);L=L*(1-.25*under);soul=np.exp(-((z-1.4830)/.0085)**2)*ss(.031,.024,ax)*(y<-.12);L=L*(1-soul)+soul*(.013+.007*r[:,2])
+    chin=np.exp(-(ax/.034)**2)*ss(1.500,1.480,z);jaw=ss(1.515,1.480,z);L=.024+.026*jaw+.036*chin+.014*r[:,0];L*=ss(1.565,1.535,z)*.55+.45;under=ss(1.462,1.446,z);L=L*(1-.25*under);soul=np.exp(-((z-1.4860)/.0085)**2)*ss(.034,.027,ax)*(y<-.12);L=L*(1-soul)+soul*(.012+.007*r[:,2])
     lay=.004+.010*r[:,1]
     def field(p,s,R_):return np.stack([sx*(.30-.42*s)*(1-chin)-x*4.*s*jaw,-.42*(1-s)-.12*chin+0*x,-1.05-.6*s+0*x],1)
     G=comb(R,L,m,field,lay,BL[:3],R['n']*(.9+.5*soul)[:,None]+np.stack([0*x,-.15-.2*soul,-.55+.1*soul],1),lambda s,R_:.26+.12*s-.06*soul);k=np.arange(m)/(m-1);seg=np.linalg.norm(np.diff(G,axis=1),axis=2)
@@ -32,10 +32,13 @@ def whiskers(S_,ng=520,m=12,seed=9):
 def lipbrush(S_,ng=150,m=8,seed=15):
     R=S_.plant(tache,ng,seed);x=R['b'][:,0];z=R['b'][:,2];sx=np.sign(x+1e-9);ax=np.abs(x);r=rnd(ng,3,seed+1);L=.0100+.0150*ss(.005,.028,ax)+.003*r[:,0];field=lambda p,s,R_:np.stack([sx*(.55+.35*ss(.004,.02,ax))*(1-.3*s),-.22*(1-s)+.30*s*ss(.015,.03,ax),-.80-.45*s+0*x],1)
     G=comb(R,L,m,field,.002+.004*r[:,1],balls()[1:2],R['n']*.9+np.stack([sx*.35,0*x,-.35+0*x],1),lambda s,R_:.34);k=np.arange(m)/(m-1);seg=np.linalg.norm(np.diff(G,axis=1),axis=2);stiff=np.repeat((.5*np.exp(-k*.6))[None],ng,0);stiff[:,:2]=1;return dict(R=R,G=G,L=L,stiff=stiff,bend=np.full((ng,m),.4),seg=seg,lay=np.zeros((ng,m)),kind=np.zeros((ng,4)),BL=balls())
-def growfrom(S_,g,mask,n,m2,seed,clump,tight,amp,freq,lenv,fly=.05):
+def growfrom(S_,g,mask,n,m2,seed,clump,tight,amp,freq,lenv,fly=.05,mix=0.):
     """n hairs between the guides. clump: how many locks"""
     from scipy.spatial import cKDTree
     r=np.random.default_rng(seed);H=S_.plant(mask,n,seed);t=cKDTree(g['R']['p']);d,i=t.query(H['p'],3);K=g['kind']
+    if mix>0:
+        # where the hair parts, some of it lies the other way, so no skin shows
+        d,i=t.query(H['p'],14);dk=np.abs(K[i]-K[i[:,:1]]).sum(2)>.5;has=dk.any(1);swap=has&(r.random(n)<mix*np.clip(1-(d[np.arange(n),dk.argmax(1)]-d[:,0])/.016,0,1));j=dk.argmax(1);lead=np.where(swap,j,0);first=i[np.arange(n),lead];same=np.abs(K[i]-K[first][:,None]).sum(2)<.5;o=np.argsort(np.where(same,d,9.),1,kind='stable')[:,:3];i=np.take_along_axis(i,o,1);d=np.take_along_axis(d,o,1)
     # never mix a fringe hair with a mullet hair
     df=np.abs(K[i]-K[i[:,:1]]).sum(2);w=1/(d+.0012)**1.6*np.exp(-df*5);w/=w.sum(1,keepdims=True)
     lead=np.arange(n);cl=r.choice(n,min(clump,n),replace=False);_,j=cKDTree(H['p'][cl]).query(H['p'],2);pick=np.where(r.random(n)<.82,0,1);ci=cl[j[np.arange(n),pick]];ci[cl]=cl

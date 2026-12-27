@@ -25,7 +25,7 @@ VIS=np.array(re.findall(r'\{([-\d.]+)f,([-\d.]+)f,([-\d.]+)f,([-\d.]+)f,([-\d.]+
 VIS=VIS[(VIS[:,0]<10.45)|((VIS[:,0]>12.2)&(VIS[:,0]<14.40))]                                        # the lines that are his
 def talk(t):
     """jaw, wide, closed, f and how much he is talking at all"""
-    f=t+T0;w=np.exp(-((VIS[:,0]-f)/.034)**2)+1e-9;near=np.exp(-((VIS[:,0]-f)/.034)**2).max();on=max(ss(9.52,9.62,f)*(1-ss(10.28,10.48,f)),ss(12.26,12.36,f)*(1-ss(14.16,14.36,f)));v=(VIS[:,1:]*w[:,None]).sum(0)/w.sum();return v*on,on
+    f=t+T0;w=np.exp(-((VIS[:,0]-f)/.028)**2)*(1+2.2*VIS[:,3])+1e-9;on=max(ss(9.52,9.62,f)*(1-ss(10.28,10.48,f)),ss(12.26,12.36,f)*(1-ss(14.16,14.36,f)));v=(VIS[:,1:]*w[:,None]).sum(0)/w.sum();return v*on,on
 FEEL=key([ # smile, squint, browup, browin, furrow, asym smile (his left)
  (-1,.10,.15,0,0,.35,0),(.30,.10,.30,0,0,.55,0),(.55,.05,.55,.10,.10,.45,0),(.90,.15,.40,.25,.15,.10,0),(1.20,.45,.15,.45,.1,0,0),(1.70,.80,.35,.10,0,0,.10),(2.15,.75,.32,.12,0,0,.10),(2.36,.30,.05,.75,.1,0,0),(2.62,.35,.10,.50,.05,0,0),(3.10,.42,.15,.30,.1,0,.05),(3.40,.40,.12,.62,.2,0,.10),(3.90,.70,.35,.30,.05,0,.15),(4.50,.62,.30,.10,0,0,.10),(5.10,.20,.10,.35,0,0,0),(5.35,.22,.18,.10,0,.25,0),(5.70,.25,.28,.0,0,.45,0),(6.05,.28,.10,.45,.1,.05,0),(6.45,.25,.25,.05,0,.40,0),(6.78,.40,.18,.40,0,0,.10),(7.15,.72,.35,.05,0,0,.35),(7.70,.38,.30,.30,.25,0,.15),(8.20,.40,.30,.25,.15,0,.12),(8.80,.60,.30,.10,0,0,.20),(9.25,.62,.25,.25,0,0,.20),(9.50,.95,.45,.35,0,0,.35),(9.85,.90,.40,.30,0,0,.25),(10.4,.85,.36,.15,0,0,.15),(11.4,.85,.36,.15,0,0,.15)],.05)
 def bump(t,a,b,up=.055,dn=.085):return ss(a-up,a,t)*(1-ss(b,b+dn,t))
@@ -46,8 +46,8 @@ def act(t,cam=None,rig=None,quiet=False):
     bl=max([0.]+[bump(t,p,q)*k_ for p,q,k_ in BLINK]);wk=bump(t,WINK[0],WINK[1],.07,.12)
     grin=(1-on)*sm;rest_j=1.6*(1-on)*ss(.35,.8,sm)+1.5*(1-on)*ss(.35,.6,t)*(1-ss(.9,1.2,t))+3.0*(1-on)*bump(t,9.45,10.4,.15,.5)
     e['jaw']=float(max(0,rest_j+13.*jw*(1-cl)*(1-.55*ff)+.6*on));w=float(np.clip(wd,-1,1));e['smile']=float(sm*(1-.35*on)*(1-.7*max(0,-w))+.18*max(0,w)*on);e['ooh']=float(max(0,-w)*.80*(1-cl));e['eee']=float(max(0,w)*.55*(1-cl)+.30*grin);e['press']=float(cl);e['eff']=float(ff*.9)
-    e['lipup']=float(.60*grin*ss(.4,.8,sm)+.30*on*(jw>0)*jw+.12*on);e['lipdn']=float(.35*on*jw);e['sneer']=float(.22*grin+.08*on);e['squint']=float(sq+.5*wk);e['browup']=float(bu);e['browin']=float(bi);e['furrow']=float(fu);e['smileL']=float(e['smile']+asy*(1-.5*on)+.35*wk);e['smileR']=float(e.pop('smile')-.15*asy)
-    e['squintL']=float(e['squint']+.7*wk);e['squintR']=float(e.pop('squint'));e['browupL']=float(e['browup']-.35*wk);e['browupR']=float(e.pop('browup')+.30*wk)
+    e['lipup']=float((.60*grin*ss(.4,.8,sm)+.30*on*(jw>0)*jw+.12*on)*(1-cl));e['lipdn']=float(.35*on*jw);e['sneer']=float(.22*grin+.08*on);e['squint']=float(sq+.25*wk);e['browup']=float(bu);e['browin']=float(bi);e['furrow']=float(fu);e['smileL']=float(e['smile']+asy*(1-.5*on)+.35*wk);e['smileR']=float(e.pop('smile')-.15*asy)
+    e['squintL']=float(e['squint']+.38*wk);e['squintR']=float(e.pop('squint'));e['browupL']=float(e['browup']-.35*wk);e['browupR']=float(e.pop('browup')+.30*wk)
     gz=np.zeros(2);gp=0.
     if rig is not None:
         Pm={k:eul(*v) for k,v in P.items()};H=rig.solve(Pm,np.array(a['root']))['head'];eye=(H@np.array([0,-.139,1.590,1]))[:3];C=np.array(cam if cam is not None else (.55,-1.35,1.72));tg=[C,np.array([1.9,-1.55,1.70]),np.array([-.25,-.62,1.18]),np.array([.55,-3.0,3.0])];w_=[]
@@ -55,7 +55,7 @@ def act(t,cam=None,rig=None,quiet=False):
         for (ta,i) in LOOK[1:]:u=ss(ta-.02,ta+.075,t);q=(tg[i]-eye)/np.linalg.norm(tg[i]-eye);d=d*(1-u)+q*u
         L=H[:3,:3].T@d;p_,y_=heading(L);rr=np.random.default_rng(11);st=np.cumsum(rr.uniform(.28,.95,40));j=int(np.searchsorted(st,t));s0,s1=rr.normal(0,.55,(42,2))[j],rr.normal(0,.55,(42,2))[j]
         rr2=np.random.default_rng(12);jit=rr2.normal(0,.5,(42,2));u=ss(0,.03,t-(st[j-1] if j>0 else -9));m=jit[j-1]*(1-u)+jit[j]*u if j>0 else jit[0];gz=np.array([np.clip(y_,-30,30),np.clip(p_,-20,18)])+m;gp=float(gz[1])
-    a['gaze']=(float(gz[0]),float(gz[1]));e['gazep']=gp;wide=-.35*max(0,bu-.35);e['blinkL']=float(max(bl,wk*1.) if max(bl,wk)>.02 else wide);e['blinkR']=float(max(bl,.16*wk) if max(bl,.16*wk)>.02 else wide);a['ex']=e;return a
+    a['gaze']=(float(gz[0]),float(gz[1]));e['gazep']=gp;e['gazey']=float(gz[0]);wide=-.35*max(0,bu-.35);e['blinkL']=float(max(bl,wk*1.) if max(bl,wk)>.02 else wide);e['blinkR']=float(max(bl,.16*wk) if max(bl,.16*wk)>.02 else wide);a['ex']=e;return a
 # the camera: yaw to his left, height, distance, where his face sits in the picture
 CAM=key([(-1,24.5,3.4,1.86,.665,.500),(0,24.5,3.4,1.86,.665,.500),(.22,24.5,3.4,1.85,.660,.500),(1.0,24.4,3.8,1.74,.565,.525),(2.4,24.2,3.4,1.50,.550,.540),(4.4,23.8,2.8,1.20,.535,.535),(6.0,23.3,2.2,1.00,.525,.520),(7.6,22.8,1.6,.83,.51,.505),(9.2,22.3,1.2,.755,.505,.49),(10.4,22,1.,.725,.50,.485),(11.4,22,1.,.72,.50,.485)],.16)
 FACE=np.array([.030,-.072,1.665]);FOV=40.

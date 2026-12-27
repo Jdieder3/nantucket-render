@@ -75,7 +75,7 @@ def eyemats():
 def cornea():
     m=Mat('cornea');fr=m.n('Fresnel',{'IOR':1.42}).outputs[0];g=m.n('BsdfGlossy',{'Roughness':.015,'Color':(1.,1.,1.)});tr=m.n('BsdfTransparent',{'Color':(1.,1.,1.)});lp=m.n('LightPath').outputs['Is Shadow Ray'];f=m.math('MULTIPLY',fr,m.math('SUBTRACT',1.,lp));x=m.n('MixShader');m.put(x.inputs[0],f);m.put(x.inputs[1],tr.outputs[0]);m.put(x.inputs[2],g.outputs[0]);return m.surf(x.outputs[0])
 def toothmat():
-    m=Mat('teeth');return m.surf(m.bsdf(Base_Color=m.attr('col','Color'),Subsurface_Weight=.7,Subsurface_Radius=(1.,.7,.45),Subsurface_Scale=.0016,Roughness=.18,Coat_Weight=.7,Coat_Roughness=.05,Normal=m.bump(m.noise(260.,2.),.0003,.35)))
+    m=Mat('teeth');return m.surf(m.bsdf(Base_Color=m.n('Gamma',{'Color':m.attr('col','Color'),'Gamma':.72}).outputs[0],Subsurface_Weight=.45,Subsurface_Radius=(1.,.7,.45),Subsurface_Scale=.0010,Roughness=.18,Coat_Weight=.7,Coat_Roughness=.05,Normal=m.bump(m.noise(260.,2.),.0003,.35)))
 def shirtmat():
     """athletic mesh: tiny holes in a knit, red in front, navy round the sides, white piping, the print"""
     m=Mat('shirt');R=m.rest();s=m.n('SeparateXYZ');m.put(s.inputs[0],R);x,y,z=(s.outputs[k] for k in range(3));ax=m.math('ABSOLUTE',x);red=lin('b0121a');navy=lin('141f45');cream=lin('f3ecd8')
@@ -85,8 +85,8 @@ def shirtmat():
     # the print on the chest
     uv=m.n('CombineXYZ');m.put(uv.inputs[0],m.math('ADD',m.math('DIVIDE',x,.235),.5));m.put(uv.inputs[1],m.math('DIVIDE',m.math('SUBTRACT',z,1.085),.165));im=m.img(DAT+'/print.png',uv=uv.outputs[0],ext='CLIP');front=m.math('LESS_THAN',y,.0);wear=m.math('MULTIPLY',m.math('SUBTRACT',1.,m.math('MULTIPLY',m.math('GREATER_THAN',m.noise(90.,6.,.7),.60),.55)),front);pf=m.math('MULTIPLY',im.outputs[1],wear);c=m.mix(pf,c,im.outputs[0])
     # knit: holes on a hexagon grid laid on the still shirt, thread between
-    v=m.n('TexVoronoi',{'Scale':1.,'Randomness':.0},voronoi_dimensions='2D');k=m.n('CombineXYZ');fold=m.math('ADD',m.math('ABSOLUTE',y),ax);m.put(k.inputs[0],m.math('MULTIPLY',m.math('ADD',x,m.math('MULTIPLY',y,.9)),430.));m.put(k.inputs[1],m.math('MULTIPLY',z,430.));m.put(v.inputs[0],k.outputs[0]);hole=m.math('LESS_THAN',v.outputs['Distance'],.24);hole=m.math('MULTIPLY',hole,m.math('SUBTRACT',1.,pf));c=m.mix(m.math('MULTIPLY',hole,.38),c,(.030,.010,.014))
-    w=m.n('TexWave',{'Scale':330.,'Distortion':1.2,'Detail':1.},bands_direction='DIAGONAL');m.put(w.inputs[0],R);h=m.math('ADD',m.math('MULTIPLY',m.math('MINIMUM',v.outputs['Distance'],.45),1.6),m.math('MULTIPLY',w.outputs[1],.22));nor=m.bump(m.math('ADD',h,m.math('MULTIPLY',pipe,.5)),.0007,.55)
+    v=m.n('TexVoronoi',{'Scale':1.,'Randomness':.0},voronoi_dimensions='2D');k=m.n('CombineXYZ');m.put(k.inputs[0],m.math('MULTIPLY',m.attr('gu'),400.));m.put(k.inputs[1],m.math('MULTIPLY',m.attr('gv'),400.));m.put(v.inputs[0],k.outputs[0]);hole=m.math('LESS_THAN',v.outputs['Distance'],.24);hole=m.math('MULTIPLY',hole,m.math('SUBTRACT',1.,pf));c=m.mix(m.math('MULTIPLY',hole,.38),c,(.030,.010,.014))
+    w=m.n('TexWave',{'Scale':1.6,'Distortion':.6,'Detail':1.},bands_direction='DIAGONAL');m.put(w.inputs[0],k.outputs[0]);h=m.math('ADD',m.math('MULTIPLY',m.math('MINIMUM',v.outputs['Distance'],.45),1.6),m.math('MULTIPLY',w.outputs[1],.22));nor=m.bump(m.math('ADD',h,m.math('MULTIPLY',pipe,.5)),.0007,.55)
     e=m.attr('edge');rib=m.math('LESS_THAN',e,.0105);c=m.mix(rib,c,lin('8c0c14'));ln=m.math('LESS_THAN',m.math('ABSOLUTE',m.math('SUBTRACT',e,.0135)),.00075);dash=m.math('GREATER_THAN',m.math('FRACT',m.math('MULTIPLY',m.math('ADD',m.math('ADD',x,y),m.math('MULTIPLY',z,1.3)),150.)),.36);c=m.mix(m.math('MULTIPLY',m.math('MULTIPLY',ln,dash),m.math('LESS_THAN',z,1.60)),c,cream)
     dirt=m.math('MULTIPLY',m.math('GREATER_THAN',m.noise(7.,8.,.62),.57),.16);c=m.mix(dirt,c,(.10,.062,.035))
     return m.surf(m.bsdf(sss='RANDOM_WALK',Base_Color=c,Roughness=.78,Sheen_Weight=.35,Sheen_Roughness=.45,Sheen_Tint=(1.,.75,.7),Specular_IOR_Level=.30,Normal=nor))
@@ -160,7 +160,15 @@ def filmgeo(name):
         for i in sorted(set(dec[dec>=0].tolist())):
             if not os.path.exists(DAT+'/dec%d.png'%i):continue
             m=Mat('dec%d'%i);u=m.n('UVMap',uv_map='uv').outputs[0];im=m.img(DAT+'/dec%d.png'%i,uv=u,ext='CLIP');mats.append(m.surf(m.bsdf(Base_Color=m.mix(im.outputs[1],m.attr('col','Color'),im.outputs[0]),Roughness=.3,Coat_Weight=.4,Coat_Roughness=.07)));mi=np.where(dec==i,len(mats)-1,mi)
-    return mesh(name,d['v'],t,mats,dict(col=d['c'].astype(np.float32)/127),uv=uv,mi=mi,nor=d['n'].astype(np.float32)/127)
+    # every triangle turned the way its corners look
+    n=d['n'].astype(np.float32)/127;a=d['v'][t];g=np.cross(a[:,1]-a[:,0],a[:,2]-a[:,0]);bad=(g*n[t].sum(1)).sum(1)<0
+    t=t.copy();t[bad]=t[bad][:,[0,2,1]]
+    if uv is not None:uv=uv.reshape(-1,3,2).copy();uv[bad]=uv[bad][:,[0,2,1]];uv=uv.reshape(-1,2)
+    o=mesh(name,d['v'],t,mats,dict(col=d['c'].astype(np.float32)/127),uv=uv,mi=mi,nor=n)
+    for k_,v_ in(('shadow_terminator_geometry_offset',.35),('shadow_terminator_normal_offset',.0),('shadow_terminator_shading_offset',.30)):
+        try:setattr(o,k_,v_)
+        except Exception as e:say('no',k_)
+    return o
 def gloves():
     d=np.load(DAT+'/gloves2.npz');return mesh('gloves',d['v'],d['t'],[glovemat()],dict(col=d['c'],part=d['part']))
 def cord(a,b,n=54,k=7,R=.0030,sag=.012):
@@ -177,8 +185,8 @@ class Man:
         for sd in 'LR':s.eye.append((mesh('ball'+sd,z['ei'],z['eq'],[bm],dict(col=z['ec'])),mesh('cornea'+sd,z['eo'],z['eoq'],[cm])))
         w,(cq,cc,tq)=c.wet(c.rg.solve({}),dict(ex={}));wm=Mat('wet');wm=wm.surf(wm.bsdf(Base_Color=wm.attr('col','Color'),Subsurface_Weight=.6,Subsurface_Radius=(1.,.35,.25),Subsurface_Scale=.0018,Roughness=.38,Coat_Weight=.35,Coat_Roughness=.12));s.wet=[(mesh('conj%d'%i,e[0],cq,[wm],dict(col=cc)),mesh('tear%d'%i,e[1],tq,[cm])) for i,e in enumerate(w)]
         s.teeth=mesh('teeth',z['tv'],z['tq'],[toothmat()],dict(col=z['tc'],rest=z['tv']))
-        sh=np.load(DAT+'/shirt.npz');s.shirt=mesh('shirt',sh['b'],sh['Q'],[shirtmat()],dict(rest=sh['b'],edge=np.minimum(sh['nk'],sh['ar'])),tri=sh['T']);b=sh['b'];s.pin=[int(np.argmin(np.abs(b[:,0]-x)*1.+np.abs(sh['nk']-.006)*2.+(b[:,1]>-.05)*9.+np.abs(sh['ar']<.02)*9.)) for x in(.042,-.042)];cv,cq=cord(b[s.pin[0]],b[s.pin[1]]);s.cord=mesh('cord',cv,cq,[goldmat()],dict(rest=cv));so=s.shirt.modifiers.new('t','SOLIDIFY');so.thickness=.0011;so.offset=0.;su=s.shirt.modifiers.new('s','SUBSURF');su.levels=su.render_levels=2
-        s.hm=None;s.mh=[hairmat('mullet',lin('7a4d1c'),lin('c08c3e'),lin('ecc97a'),.20,.42),hairmat('beard',lin('6b3a12'),lin('b0702a'),lin('d99c4c'),.24,.5),hairmat('tache',lin('6b3a12'),lin('b0702a'),lin('d99c4c'),.24,.5),hairmat('brow',lin('43270d'),lin('83541f'),lin('b98a48'),.25,.5),hairmat('lash',lin('1d0f06'),lin('2d1a0c'),lin('4a2f18'),.2,.4),hairmat('fuzz',lin('c9a574'),lin('e0c79a'),lin('f3e4c4'),.3,.5),hairmat('arm',lin('8a5f2a'),lin('c49a58'),lin('e8cf98'),.25,.45)]
+        sh=np.load(DAT+'/shirt.npz');s.shirt=mesh('shirt',sh['b'],sh['Q'],[shirtmat()],dict(rest=sh['b'],edge=np.minimum(sh['nk'],sh['ar']),gv=sh['gv'],gu=sh['gu']),tri=sh['T']);b=sh['b'];s.pin=[int(np.argmin(np.abs(b[:,0]-x)*1.+np.abs(sh['nk']-.006)*2.+(b[:,1]>-.05)*9.+np.abs(sh['ar']<.02)*9.)) for x in(.042,-.042)];cv,cq=cord(b[s.pin[0]],b[s.pin[1]]);s.cord=mesh('cord',cv,cq,[goldmat()],dict(rest=cv));so=s.shirt.modifiers.new('t','SOLIDIFY');so.thickness=.0011;so.offset=0.;su=s.shirt.modifiers.new('s','SUBSURF');su.levels=su.render_levels=2
+        s.hm=None;s.mh=[hairmat('mullet',lin('7a4d1c'),lin('c08c3e'),lin('ecc97a'),.20,.42),hairmat('beard',lin('6b3a12'),lin('b0702a'),lin('d99c4c'),.24,.5),hairmat('tache',lin('6b3a12'),lin('b0702a'),lin('d99c4c'),.24,.5),hairmat('brow',lin('2f1b09'),lin('6f461a'),lin('ad7f40'),.25,.5),hairmat('lash',lin('1d0f06'),lin('2d1a0c'),lin('4a2f18'),.2,.4),hairmat('fuzz',lin('c9a574'),lin('e0c79a'),lin('f3e4c4'),.3,.5),hairmat('arm',lin('8a5f2a'),lin('c49a58'),lin('e8cf98'),.25,.45),hairmat('chest',lin('4d2f10'),lin('8f6226'),lin('c39650'),.25,.45)]
     def pose(s,a,G,shirt,d=None,shut=1/120.):
         """a: pose, G: guides (M,W,T), shirt: cloth points. d: the same three a little later, for motion blur"""
         c=s.c
@@ -197,7 +205,7 @@ class Man:
         for i in(0,1):move(s.wet[i][0],o['c%d'%i],V['c%d'%i]);move(s.wet[i][1],o['w%d'%i],V['w%d'%i])
         if s.hm is None:
             H=c.h;r=lambda h,b:b*(1+.16*h['tone'].clip(-2,2));s.hm={'hm':strands('mullet',o['hm'],r(H['hm'],arg('rm',4.6e-5)),s.mh[0],H['hm']['tone'],H['hm']['lt']),'hw':strands('beard',o['hw'],r(H['hw'],arg('rw',5.4e-5)),s.mh[1],H['hw']['tone'],H['hw']['lt']),'ht':strands('tache',o['ht'],r(H['ht'],5.6e-5),s.mh[2],H['ht']['tone'],H['ht']['lt'])}
-            for n,mt in(('br',3),('la',4),('fz',5),('ar',6),('ch',6)):q=c.sh[n];s.hm[n]=strands(n,o[n],q['rad']*arg('r'+n,1.),s.mh[mt],q['tone'],tip=.15)
+            for n,mt in(('br',3),('la',4),('fz',5),('ar',6),('ch',7)):q=c.sh[n];s.hm[n]=strands(n,o[n],q['rad']*arg('r'+n,1.),s.mh[mt],q['tone'],tip=.15)
         else:
             for n in s.hm:hset(s.hm[n],o[n],V[n])
         if d is not None:

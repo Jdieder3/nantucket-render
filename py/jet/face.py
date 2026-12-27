@@ -6,15 +6,19 @@ TMJ=np.array([0.,-.050,1.548])                                      # the hinge 
 _X=np.array([-.018,-.0145,-.0125,-.010,-.008,-.006,-.004,-.002,0,.002,.004,.006,.008,.010,.012,.0135,.018])
 _U=np.array([-24,-20,-10,-3,3.5,10.5,14.5,16.2,17,17.3,16.5,14.9,11.8,5.5,-6,-22,-30.])
 _L=np.array([-26,-25,-27,-28,-28,-28.2,-28.3,-28.9,-29.9,-32.2,-33.4,-34.8,-36.8,-38.5,-37,-30,-32.])
+_CX=np.array([-.0190,-.0150,-.0130,-.0100,-.0060,0,.0060,.0090,.0110,.0125,.0140,.0155,.0190]);_CT=np.array([20,22,26,30,31,30,30,34,33,36,37,40,40.])   # the crease of the upper lid
 def lidline(x,t):return np.interp(x/EK,_X,t)
 class Face:
     def __init__(s,b,v,quad):
         """b: base mesh, v: the same mesh in his shape"""
         s.b=b=b.astype(np.float64);s.v=v=v.astype(np.float64);n=len(b);s.lid={}
         for k,sx in(('L',1),('R',-1)):
-            c=EYE*np.array([sx,1,1]);p=v-c;x=p[:,0]*sx;f=-p[:,1];r=np.linalg.norm(p,axis=1);near=(r<.050)&(f>-.004)&(np.abs(x)<.030);i=np.nonzero(near)[0];x,f,r=x[i],f[i],r[i];th=np.degrees(np.arctan2(p[i,2],f));tu,tl=lidline(x,_U),lidline(x,_L);tm=tl+.16*(tu-tl);mid=.5*(tu+tl);side=1-ss(.0165,.024,np.abs(x))
+            c=EYE*np.array([sx,1,1]);p=v-c;x=p[:,0]*sx;f=-p[:,1];r=np.linalg.norm(p,axis=1);near=(r<.050)&(f>-.004)&(np.abs(x)<.030);i=np.nonzero(near)[0];x,f,r=x[i],f[i],r[i];th=np.degrees(np.arctan2(p[i,2],f));tu,tl=lidline(x,_U),lidline(x,_L);tm=tl+.16*(tu-tl);mid=.5*(tu+tl);side=1-ss(.0165,.024,np.abs(x));tc=np.interp(x,_CX,_CT)
             up=(th>mid);wu=np.where(up,1-ss(tu+5,tu+38,th),0)*side*(1-ss(RE+.012,RE+.030,r));wl=np.where(~up,1-ss(-(tl-1),-(tl-42),-th),0)*side*(1-ss(RE+.010,RE+.026,r))
-            s.lid[k]=dict(fold=np.where(up,1-ss(tu+10,tu+44,th),0)*side*(r>RE+.0004),i=i,sx=sx,c=c,wu=wu,wl=wl,du=np.maximum(0,tu-tm),dl=np.maximum(0,tm-tl),r=r,near=(r<RE+.0045))
+            # shut: the edge comes down to where the lids meet, the crease follows half way, everything between is drawn out evenly; what lies between the lids is folded onto the line
+            dc=np.interp(x,[-.020,-.015,-.010,0,.010,.0135,.0165,.021],[0,7,14,17,20,17,8,0]);e=np.maximum(tc,tu+4);s_=np.clip((th-tu)/(e-tu),0,1);dn=np.where(th>e,-dc*(1-ss(e,e+27,th)),-(tu-tm)*(1-s_)-dc*s_);dth=np.where(th>=tu,dn,np.where(th>=tl,tm-th,(tm-tl)*(1-ss(-(tl-1),-(tl-42),-th))))*(1-ss(.0155,.0215,np.abs(x)))*(1-ss(RE+.010,RE+.028,r))
+            cg=(1-ss(.0100,.0136,x))*(1-ss(.0115,.0152,-x));fw=np.where(th>=mid,1.,0.)*.92*(1-ss(e-2,e+27,th))*(r>RE+.0004)*(1-ss(.0150,.0205,np.abs(x)))
+            s.lid[k]=dict(i=i,sx=sx,c=c,wu=wu*cg,wl=wl*cg,dth=dth,fw=fw,hp=rho(x)+.0021*np.clip(1-(np.abs(x)/.0135)**4,.45,1),r=r,near=(r<RE+.0045))
         y,z,x=b[:,1],b[:,2],np.abs(b[:,0])
         # jaw: everything under the lip line, thinning out into the cheek, the ear and the throat
         ph=np.degrees(np.arctan2(-(z-TMJ[2]),-(y-TMJ[1])));zl=np.interp(x,[0,.010,.018,.023,.0265,.04],[1.50240,1.50220,1.50185,1.50125,1.5012,1.5005]);front=1-ss(.0245,.052,x);wd=.10+.9*ss(-.135,-.075,y)+26*(1-front)
@@ -73,8 +77,11 @@ class Face:
             t=np.radians(j)*s.wj;c,n_=np.cos(t),np.sin(t);y=o[:,1]-TMJ[1];z=o[:,2]-TMJ[2];o[:,1]=TMJ[1]+y*c-z*n_*1.;o[:,2]=TMJ[2]+y*n_+z*c;o[:,1]-=.00025*j*s.wj
         gp=a.get('gazep',0.)
         for k in 'LR':
-            L=s.lid[k];bl=a.get('blink'+k,a.get('blink',0.));i=L['i'];p=o[i]-L['c'];au=L['wu']*(L['du']*max(bl,0)-min(bl,0)*-11.-(-gp)*.55*(1-max(bl,0)))*-1;al=L['wl']*(L['dl']*max(bl,0)-gp*.30*(1-max(bl,0)));an=np.radians(np.where(L['wu']>L['wl'],au,al));c,n_=np.cos(an),np.sin(an);f,z=-p[:,1],p[:,2];p[:,2]=z*c+f*n_;p[:,1]=-(f*c-z*n_)
-            r=np.linalg.norm(p,axis=1);lm0=RE+.0014;fl=max(bl,0)*.85*(L['wu']>L['wl'])*L['fold'];tr=lm0+(r-lm0)*(1-fl);p*=np.where(-p[:,1]>0,tr/np.maximum(r,1e-6),1.)[:,None];r=np.linalg.norm(p,axis=1);lim=RE+.0007+.0011*np.clip(1-np.hypot(p[:,0],p[:,2])/.0075,0,1)**.7;k_=L['near']&(r<lim+.0003*0)&(-p[:,1]>0);kk=np.where(k_,np.maximum(1.,lim/np.maximum(r,1e-6)),1.);o[i]=L['c']+p*kk[:,None]
+            L=s.lid[k];bl=a.get('blink'+k,a.get('blink',0.));bp=max(bl,0.);i=L['i'];p=o[i]-L['c'];an=np.radians(L['dth']*bp+L['wu']*(-11*min(bl,0)-.55*gp*(1-bp))-L['wl']*gp*.30*(1-bp));c,n_=np.cos(an),np.sin(an);f,z=-p[:,1],p[:,2];p[:,2]=z*c+f*n_;p[:,1]=-(f*c-z*n_)
+            h=np.hypot(p[:,1],p[:,2]);t_=h+(np.minimum(h,L['hp'])-h)*L['fw']*bp;kk=np.where(-p[:,1]>0,t_/np.maximum(h,1e-6),1.);p[:,1]*=kk;p[:,2]*=kk
+            r=np.linalg.norm(p,axis=1);gx,gz_=RE*np.sin(np.radians(a.get('gazey',0.))),-RE*np.sin(np.radians(gp));lim=RE+.0008+.0017*np.clip(1-np.hypot(p[:,0]-gx,p[:,2]-gz_)/.0095,0,1)**.55;k_=L['near']&(r<lim)&(-p[:,1]>0);p=p*np.where(k_,np.maximum(1.,lim/np.maximum(r,1e-6)),1.)[:,None]
+            # the corners too: over the pink tissue, not through it
+            xs=p[:,0]*L['sx'];ry=np.hypot(p[:,1],p[:,2]);want=rho(xs)+.00055;k2=L['near']&(np.abs(xs)>.0085)&(np.abs(xs)<.0150)&(-p[:,1]>.0010)&(ry<want)&(ry>want-.0050);g_=np.where(k2,want/np.maximum(ry,1e-6),1.);p[:,1]*=g_;p[:,2]*=g_;o[i]=L['c']+p
         return o
     def hinge(s,p,j):
         """the same turn for things bolted to the jaw (lower teeth, beard roots)"""
@@ -114,8 +121,8 @@ def rho(x,d=0.):
     a=np.sqrt(np.maximum(0,(RE+d)**2-x*x));b=np.interp(x,_XC,_RC)-4.*np.maximum(0,.0098-np.abs(x));k=.0005;h=np.clip(.5+.5*(a-b)/k,0,1);return b+(a-b)*h+k*h*(1-h)
 def conj(nx=90,nt=40):
     """the pink corners of the eye. seen from the front, x towards the temple"""
-    x=np.linspace(-.0172,.0142,nx);th=np.radians(np.linspace(-78,64,nt));r=rho(x,-.00022);r=np.where(np.abs(x)<.0092,r-.0004,r);v=np.stack([np.repeat(x[:,None],nt,1),-r[:,None]*np.cos(th)[None],r[:,None]*np.sin(th)[None]],-1)
-    car=np.exp(-((x[:,None]+.0148)/.0018)**2-((np.degrees(th)[None]+13)/11.)**2);v[:,:,1]-=.0011*car;v=v.reshape(-1,3);q=np.array([[i*nt+j,(i+1)*nt+j,(i+1)*nt+j+1,i*nt+j+1] for i in range(nx-1) for j in range(nt-1) if min(abs(x[i]),abs(x[i+1]))>.0087],np.int32)
+    x=np.linspace(-.0172,.0142,nx);th=np.radians(np.linspace(-78,64,nt));r=rho(x,-.00022);r=np.where(np.abs(x)<.0092,r-.0004,r);r=r-.0011*ss(.0142,.0168,-x);v=np.stack([np.repeat(x[:,None],nt,1),-r[:,None]*np.cos(th)[None],r[:,None]*np.sin(th)[None]],-1)
+    car=np.exp(-((x[:,None]+.0148)/.0018)**2-((np.degrees(th)[None]+13)/11.)**2);v[:,:,1]-=.0002*car;v=v.reshape(-1,3);q=np.array([[i*nt+j,(i+1)*nt+j,(i+1)*nt+j+1,i*nt+j+1] for i in range(nx-1) for j in range(nt-1) if min(abs(x[i]),abs(x[i+1]))>.0087],np.int32)
     n=ss(.0100,.0155,-x)[:,None];l=ss(.0112,.0134,x)[:,None];c=np.ones((nx,nt,1))*np.array([.72,.64,.59]);c=c*(1-n[...,None])+np.array([.62,.25,.20])*n[...,None];c=c*(1-l[...,None])+np.array([.64,.36,.31])*l[...,None];c=c*(1-.35*car[...,None])+np.array([.55,.17,.13])*.35*car[...,None];return v,q,c.reshape(-1,3)
 def tear(bl,gp,nx=60,nk=8):
     """the line of water along the lower lid"""

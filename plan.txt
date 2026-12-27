@@ -1,3 +1,38 @@
-1 for k in 1 2 3; do $BL --python py/shot.py -- frames=0 spp=40 mb=7 gb=5 tb=6 bump=1.8 sss=.0036 && break; done
-2 for k in 1 2 3; do $BL --python py/shot.py -- frames=42 spp=40 mb=7 gb=5 tb=6 bump=1.8 sss=.0036 && break; done
-3 for k in 1 2 3; do $BL --python py/bg.py -- frames=0,42,180,288 spp=48 && break; done
+1 for k in 1 2 3 4; do $BL --python py/shot.py -- frames=102,23,49,101,171,172,241,242,311 spp=40 mb=7 gb=5 tb=6 bump=1.9 sss=.0036 && break; done
+2 for k in 1 2 3 4; do $BL --python py/shot.py -- frames=240,34,56,100,103,170,173,243,310 spp=40 mb=7 gb=5 tb=6 bump=1.9 sss=.0036 && break; done
+3 for k in 1 2 3 4; do $BL --python py/shot.py -- frames=48,174,22,99,104,169,239,244,309 spp=40 mb=7 gb=5 tb=6 bump=1.9 sss=.0036 && break; done
+4 for k in 1 2 3 4; do $BL --python py/shot.py -- frames=36,168,21,98,105,175,238,245,308 spp=40 mb=7 gb=5 tb=6 bump=1.9 sss=.0036 && break; done
+5 for k in 1 2 3 4; do $BL --python py/shot.py -- frames=246,35,57,97,106,167,176,237,307 spp=40 mb=7 gb=5 tb=6 bump=1.9 sss=.0036 && break; done
+6 for k in 1 2 3 4; do $BL --python py/shot.py -- frames=42,96,306,20,107,166,177,236,247 spp=40 mb=7 gb=5 tb=6 bump=1.9 sss=.0036 && break; done
+7 for k in 1 2 3 4; do $BL --python py/shot.py -- frames=108,19,43,95,165,178,235,248,305 spp=40 mb=7 gb=5 tb=6 bump=1.9 sss=.0036 && break; done
+8 for k in 1 2 3 4; do $BL --python py/shot.py -- frames=18,234,40,94,109,164,179,249,304 spp=40 mb=7 gb=5 tb=6 bump=1.9 sss=.0036 && break; done
+9 for k in 1 2 3 4; do $BL --python py/shot.py -- frames=180,37,58,93,110,163,233,250,303 spp=40 mb=7 gb=5 tb=6 bump=1.9 sss=.0036 && break; done
+10 for k in 1 2 3 4; do $BL --python py/shot.py -- frames=162,17,44,92,111,181,232,251,302 spp=40 mb=7 gb=5 tb=6 bump=1.9 sss=.0036 && break; done
+11 for k in 1 2 3 4; do $BL --python py/shot.py -- frames=252,16,41,91,112,161,182,231,301 spp=40 mb=7 gb=5 tb=6 bump=1.9 sss=.0036 && break; done
+12 for k in 1 2 3 4; do $BL --python py/shot.py -- frames=90,300,15,113,160,183,230,253 spp=40 mb=7 gb=5 tb=6 bump=1.9 sss=.0036 && break; done
+13 for k in 1 2 3 4; do $BL --python py/shot.py -- frames=114,14,89,159,184,229,254,299 spp=40 mb=7 gb=5 tb=6 bump=1.9 sss=.0036 && break; done
+14 for k in 1 2 3 4; do $BL --python py/shot.py -- frames=228,59,88,115,158,185,255,298 spp=40 mb=7 gb=5 tb=6 bump=1.9 sss=.0036 && break; done
+15 for k in 1 2 3 4; do $BL --python py/shot.py -- frames=186,13,39,87,116,157,227,256,297 spp=40 mb=7 gb=5 tb=6 bump=1.9 sss=.0036 && break; done
+16 for k in 1 2 3 4; do $BL --python py/shot.py -- frames=12,156,38,86,117,187,226,257,296 spp=40 mb=7 gb=5 tb=6 bump=1.9 sss=.0036 && break; done
+17 for k in 1 2 3 4; do $BL --python py/shot.py -- frames=258,11,45,85,118,155,188,225,295 spp=40 mb=7 gb=5 tb=6 bump=1.9 sss=.0036 && break; done
+18 for k in 1 2 3 4; do $BL --python py/shot.py -- frames=84,294,10,46,119,154,189,224,259 spp=40 mb=7 gb=5 tb=6 bump=1.9 sss=.0036 && break; done
+19 for k in 1 2 3 4; do $BL --python py/shot.py -- frames=120,9,47,83,153,190,223,260,293 spp=40 mb=7 gb=5 tb=6 bump=1.9 sss=.0036 && break; done
+20 for k in 1 2 3 4; do $BL --python py/shot.py -- frames=60,222,33,82,121,152,191,261,292 spp=40 mb=7 gb=5 tb=6 bump=1.9 sss=.0036 && break; done
+21 for k in 1 2 3 4; do $BL --python py/shot.py -- frames=192,8,32,81,122,151,221,262,291 spp=40 mb=7 gb=5 tb=6 bump=1.9 sss=.0036 && break; done
+22 for k in 1 2 3 4; do $BL --python py/shot.py -- frames=150,7,31,80,123,193,220,263,290 spp=40 mb=7 gb=5 tb=6 bump=1.9 sss=.0036 && break; done
+23 for k in 1 2 3 4; do $BL --python py/shot.py -- frames=6,264,50,79,124,149,194,219,289 spp=40 mb=7 gb=5 tb=6 bump=1.9 sss=.0036 && break; done
+24 for k in 1 2 3 4; do $BL --python py/shot.py -- frames=30,78,216,288,5,125,148,197,265 spp=40 mb=7 gb=5 tb=6 bump=1.9 sss=.0036 && break; done
+25 for k in 1 2 3 4; do $BL --python py/shot.py -- frames=126,198,51,61,77,147,215,266,287 spp=40 mb=7 gb=5 tb=6 bump=1.9 sss=.0036 && break; done
+26 for k in 1 2 3 4; do $BL --python py/shot.py -- frames=4,29,76,127,146,199,214,267,286 spp=40 mb=7 gb=5 tb=6 bump=1.9 sss=.0036 && break; done
+27 for k in 1 2 3 4; do $BL --python py/shot.py -- frames=3,28,75,128,145,200,213,268,285 spp=40 mb=7 gb=5 tb=6 bump=1.9 sss=.0036 && break; done
+28 for k in 1 2 3 4; do $BL --python py/shot.py -- frames=144,2,52,74,129,195,218,269,284 spp=40 mb=7 gb=5 tb=6 bump=1.9 sss=.0036 && break; done
+29 for k in 1 2 3 4; do $BL --python py/shot.py -- frames=270,1,27,73,130,143,201,212,283 spp=40 mb=7 gb=5 tb=6 bump=1.9 sss=.0036 && break; done
+30 for k in 1 2 3 4; do $BL --python py/shot.py -- frames=0,72,282,53,131,142,202,211,271 spp=40 mb=7 gb=5 tb=6 bump=1.9 sss=.0036 && break; done
+31 for k in 1 2 3 4; do $BL --python py/shot.py -- frames=24,132,210,62,71,141,203,272,281 spp=40 mb=7 gb=5 tb=6 bump=1.9 sss=.0036 && break; done
+32 for k in 1 2 3 4; do $BL --python py/shot.py -- frames=54,204,63,70,133,140,209,273,280 spp=40 mb=7 gb=5 tb=6 bump=1.9 sss=.0036 && break; done
+33 for k in 1 2 3 4; do $BL --python py/shot.py -- frames=55,64,69,134,139,205,208,274,279 spp=40 mb=7 gb=5 tb=6 bump=1.9 sss=.0036 && break; done
+34 for k in 1 2 3 4; do $BL --python py/shot.py -- frames=138,25,65,68,135,196,217,275,278 spp=40 mb=7 gb=5 tb=6 bump=1.9 sss=.0036 && break; done
+35 for k in 1 2 3 4; do $BL --python py/shot.py -- frames=66,276,26,67,136,137,206,207,277 spp=40 mb=7 gb=5 tb=6 bump=1.9 sss=.0036 && break; done
+36 for k in 1 2 3 4; do $BL --python py/bg.py -- frames=0,9,18,27,36,60,87,114,141,168,195,222,249,276,303 spp=48 && break; done
+37 for k in 1 2 3 4; do $BL --python py/bg.py -- frames=3,12,21,30,42,69,96,123,150,177,204,231,258,285,312 spp=48 && break; done
+38 for k in 1 2 3 4; do $BL --python py/bg.py -- frames=6,15,24,33,51,78,105,132,159,186,213,240,267,294 spp=48 && break; done

@@ -7,4 +7,5 @@ push(){ ( flock 9; cd $OUT; [ -d .git ] || { git init -q -b x; git config user.n
  git add -A . ; git commit -qm "$RUN $N" || exit 0; for k in 1 2 3 4 5; do git push -qf origin "HEAD:refs/heads/$B" && break; sleep $((k*4)); done ) 9>$RUNNER_TEMP/push.lock; }
 export -f push; export ROOT RUN N B
 awk -v n=$N 'NF&&$1==n{sub(/^[0-9]+[ \t]+/,"");print}' plan.txt > $RUNNER_TEMP/todo.sh; cat $RUNNER_TEMP/todo.sh; t0=$(date +%s)
-bash $RUNNER_TEMP/todo.sh > $OUT/log$N.txt 2>&1; c=$?; echo "exit $c after $(( $(date +%s)-t0 )) s" | tee -a $OUT/log$N.txt; tail -40 $OUT/log$N.txt; push; exit $c
+( while sleep 80; do push >/dev/null 2>&1; done ) & PP=$!
+bash $RUNNER_TEMP/todo.sh > $OUT/log$N.txt 2>&1; c=$?; kill $PP 2>/dev/null; wait $PP 2>/dev/null; echo "exit $c after $(( $(date +%s)-t0 )) s" | tee -a $OUT/log$N.txt; tail -40 $OUT/log$N.txt; push; exit $c

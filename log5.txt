@@ -1301,3 +1301,14 @@ Fra:1 Mem:1978.24M (Peak 2222.07M) | Time:02:13.74 | Remaining:02:52.40 | Mem:14
 Fra:1 Mem:1978.24M (Peak 2222.07M) | Time:02:43.96 | Remaining:02:22.64 | Mem:1459.60M, Peak:1575.48M | Scene, ViewLayer | Sample 21/40
 Fra:1 Mem:1978.24M (Peak 2222.07M) | Time:03:13.55 | Remaining:01:52.34 | Mem:1459.60M, Peak:1575.48M | Scene, ViewLayer | Sample 25/40
 Fra:1 Mem:1978.24M (Peak 2222.07M) | Time:03:43.45 | Remaining:01:22.36 | Mem:1459.60M, Peak:1575.48M | Scene, ViewLayer | Sample 29/40
+Fra:1 Mem:1978.24M (Peak 2222.07M) | Time:04:06.41 | Remaining:01:00.02 | Mem:1459.60M, Peak:1575.48M | Scene, ViewLayer | Sample 32/40
+Fra:1 Mem:1978.24M (Peak 2222.07M) | Time:04:36.67 | Remaining:00:30.04 | Mem:1459.60M, Peak:1575.48M | Scene, ViewLayer | Sample 36/40
+Fra:1 Mem:1996.81M (Peak 2222.07M) | Time:05:12.25 | Mem:1459.60M, Peak:1575.48M | Scene, ViewLayer | Sample 40/40
+Fra:1 Mem:1996.81M (Peak 2222.07M) | Time:05:12.25 | Mem:1459.60M, Peak:1575.48M | Scene, ViewLayer | Finished
+Saved: '/home/runner/work/_temp/out/f0309.exr'
+Time: 05:12.31 (Saving: 00:00.04)
+
+[1461 s] f0309 rendered in 312 s 0.75 MB
+
+Blender quit
+exit 0 after 1462 s

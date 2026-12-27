@@ -17,7 +17,8 @@ def lights(c):
     return area('eye',hx(.12,1.25,.28),F,.14,1.1,(1.,.92,.82))
 if __name__=='__main__':
     clean();S=setup(arg('w',1080),arg('h',1920),arg('spp',48));night();fr=[int(x) for x in A['frames'].split(',')] if 'frames' in A else list(range(arg('from',0),arg('to',1)));sim=Sim(arg('sim','sim'));M=Man();c0=ACT.cam(5.);lights(dict(r0=c0['r'],u0=c0['u'],f0=c0['f']))
-    for n in('bike','gloves','legs'):filmgeo(n)
+    for n in('bike','legs'):filmgeo(n)
+    gloves()
     if arg('env',1):e=filmgeo('env');e.visible_camera=False;e.visible_diffuse=False;e.visible_shadow=False
     o=camera((0,-2,1.6),(0,0,1.6),40.,2.8,2.);S.render.use_motion_blur=arg('mb_',1)>0;S.render.motion_blur_shutter=.5;say('scene in')
     sh=.25                                                                 # half the shutter, in frames

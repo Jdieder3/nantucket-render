@@ -19,7 +19,7 @@ def mullet(S_,ng=950,m=20,seed=5):
     # a little wave in the long part
     k=np.arange(m)/(m-1);w=.0045*b[:,None]*ss(.15,.6,k)[None]*np.sin(k[None]*L[:,None]/.105*6.28+r[:,2:3]*2.2);G[:,:,0]+=w;G[:,:,1]+=w*.5*np.cos(r[:,3:4]*6)
     seg=np.linalg.norm(np.diff(G,axis=1),axis=2);stiff=np.zeros((ng,m));bend=np.zeros((ng,m))
-    st0=f*.034+s_*.045+b*.008;stiff=(st0[:,None]*np.exp(-k[None]*(f*1.6+s_*1.6+b*7.)[:,None]))+.5*sb[:,None]*.6;stiff[:,:2]=1;stiff[:,2]=np.maximum(stiff[:,2],.25);bend=(f*.085+s_*.10+b*.017+sb*.3)[:,None]*(1-.70*k[None])
+    st0=f*.034*(1-.62*tm)+s_*.045+b*.008;stiff=(st0[:,None]*np.exp(-k[None]*(f*1.6+s_*1.6+b*7.)[:,None]))+.5*sb[:,None]*.6;stiff[:,:2]=1;stiff[:,2]=np.maximum(stiff[:,2],.25);bend=(f*.085*(1-.55*tm)+s_*.10+b*.017+sb*.3)[:,None]*(1-.70*k[None])
     return dict(R=R,G=G,L=L,stiff=stiff,bend=bend,seg=seg,lay=lay[:,None]*np.minimum(1,k[None]*3),kind=np.stack([f,s_,b,sb],1),BL=BL)
 def whiskers(S_,ng=520,m=12,seed=9):
     """the beard: short on the cheek, a good four inches off the chin, wiry"""

@@ -41,7 +41,7 @@ def act(t,cam=None,rig=None,quiet=False):
     P['pelvis']=(6+.2*l,.15*cy,.2*cr);P['spine1']=(5+.30*l+eng,.25*cy,.25*cr);P['spine2']=(4+.30*l-.5*br,.30*cy,.30*cr);P['chest']=(2+.20*l-.8*br,.30*cy,.25*cr)
     # the head's own angles are wanted in the world: take the trunk's share off again, spread over neck and skull
     hn,hy,hr=n+3.-.7*l,y-cy*1.0,r-cr*1.0;P['neck1']=(-5+.24*hn,.22*hy,.22*hr);P['neck2']=(-5+.28*hn,.30*hy,.30*hr);P['head']=(-3+.48*hn,.48*hy,.48*hr)
-    P['clav.L']=(0,0,-60*sh-.8*br*.3);P['clav.R']=(0,0,60*sh+.8*br*.3);a['root']=(0,.165,.115);k=0.;a['wr']={'L':(.372+k*np.sin(81*t),-.262,1.318+k*np.sin(75*t+1)),'R':(-.372+k*np.sin(77*t+2),-.262,1.318+k*np.sin(83*t))}
+    P['clav.L']=(0,0,-60*sh-.8*br*.3);P['clav.R']=(0,0,60*sh+.8*br*.3);a['root']=(0,.165,.115);k=0.;a['wr']={'L':(.370,-.278,1.314),'R':(-.370,-.278,1.314)}
     (jw,wd,cl,ff),on=talk(t);sm,sq,bu,bi,fu,asy=FEEL(t);e={}
     bl=max([0.]+[bump(t,p,q)*k_ for p,q,k_ in BLINK]);wk=bump(t,WINK[0],WINK[1],.07,.12)
     grin=(1-on)*sm;rest_j=1.6*(1-on)*ss(.35,.8,sm)+1.5*(1-on)*ss(.35,.6,t)*(1-ss(.9,1.2,t))+3.0*(1-on)*bump(t,9.45,10.4,.15,.5)
@@ -57,7 +57,7 @@ def act(t,cam=None,rig=None,quiet=False):
         rr2=np.random.default_rng(12);jit=rr2.normal(0,.5,(42,2));u=ss(0,.03,t-(st[j-1] if j>0 else -9));m=jit[j-1]*(1-u)+jit[j]*u if j>0 else jit[0];gz=np.array([np.clip(y_,-30,30),np.clip(p_,-20,18)])+m;gp=float(gz[1])
     a['gaze']=(float(gz[0]),float(gz[1]));e['gazep']=gp;wide=-.35*max(0,bu-.35);e['blinkL']=float(max(bl,wk*1.) if max(bl,wk)>.02 else wide);e['blinkR']=float(max(bl,.16*wk) if max(bl,.16*wk)>.02 else wide);a['ex']=e;return a
 # the camera: yaw to his left, height, distance, where his face sits in the picture
-CAM=key([(-1,24.5,3.0,1.46,.725,.560),(0,24.5,3.0,1.46,.725,.560),(.22,24.5,3.0,1.46,.720,.560),(.95,24.4,3.8,1.40,.565,.602),(2.4,24.2,3.4,1.25,.545,.585),(4.4,23.8,2.8,1.08,.53,.56),(6.0,23.3,2.2,.94,.52,.53),(7.6,22.8,1.6,.83,.51,.505),(9.2,22.3,1.2,.755,.505,.49),(10.4,22,1.,.725,.50,.485),(11.4,22,1.,.72,.50,.485)],.16)
+CAM=key([(-1,24.5,3.4,1.86,.665,.500),(0,24.5,3.4,1.86,.665,.500),(.22,24.5,3.4,1.85,.660,.500),(1.0,24.4,3.8,1.74,.565,.525),(2.4,24.2,3.4,1.50,.550,.540),(4.4,23.8,2.8,1.20,.535,.535),(6.0,23.3,2.2,1.00,.525,.520),(7.6,22.8,1.6,.83,.51,.505),(9.2,22.3,1.2,.755,.505,.49),(10.4,22,1.,.725,.50,.485),(11.4,22,1.,.72,.50,.485)],.16)
 FACE=np.array([.030,-.072,1.665]);FOV=40.
 def cam(t):
     """position, target, right, up, forward, fov, f-stop"""

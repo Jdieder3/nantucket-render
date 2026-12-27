@@ -1266,3 +1266,14 @@ Fra:1 Mem:1975.19M (Peak 2222.07M) | Time:01:56.28 | Remaining:02:29.85 | Mem:14
 Fra:1 Mem:1975.19M (Peak 2222.07M) | Time:02:22.39 | Remaining:02:03.83 | Mem:1462.45M, Peak:1581.37M | Scene, ViewLayer | Sample 21/40
 Fra:1 Mem:1975.19M (Peak 2222.07M) | Time:02:49.36 | Remaining:01:38.30 | Mem:1462.45M, Peak:1581.37M | Scene, ViewLayer | Sample 25/40
 Fra:1 Mem:1975.19M (Peak 2222.07M) | Time:03:15.82 | Remaining:01:12.18 | Mem:1462.45M, Peak:1581.37M | Scene, ViewLayer | Sample 29/40
+Fra:1 Mem:1975.19M (Peak 2222.07M) | Time:03:35.65 | Remaining:00:52.53 | Mem:1462.45M, Peak:1581.37M | Scene, ViewLayer | Sample 32/40
+Fra:1 Mem:1975.19M (Peak 2222.07M) | Time:04:02.97 | Remaining:00:26.38 | Mem:1462.45M, Peak:1581.37M | Scene, ViewLayer | Sample 36/40
+Fra:1 Mem:1992.48M (Peak 2222.07M) | Time:04:32.61 | Mem:1462.45M, Peak:1581.37M | Scene, ViewLayer | Sample 40/40
+Fra:1 Mem:1992.48M (Peak 2222.07M) | Time:04:32.61 | Mem:1462.45M, Peak:1581.37M | Scene, ViewLayer | Finished
+Saved: '/home/runner/work/_temp/out/f0287.exr'
+Time: 04:32.66 (Saving: 00:00.04)
+
+[1363 s] f0287 rendered in 273 s 0.62 MB
+
+Blender quit
+exit 0 after 1364 s

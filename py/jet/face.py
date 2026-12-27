@@ -18,7 +18,9 @@ class Face:
             # shut: the edge comes down to where the lids meet, the crease follows half way, everything between is drawn out evenly; what lies between the lids is folded onto the line
             dc=np.interp(x,[-.020,-.015,-.010,0,.010,.0135,.0165,.021],[0,7,14,17,20,17,8,0]);e=np.maximum(tc,tu+4);s_=np.clip((th-tu)/(e-tu),0,1);dn=np.where(th>e,-dc*(1-ss(e,e+27,th)),-(tu-tm)*(1-s_)-dc*s_);dth=np.where(th>=tu,dn,np.where(th>=tl,tm-th,(tm-tl)*(1-ss(-(tl-1),-(tl-42),-th))))*(1-ss(.0155,.0215,np.abs(x)))*(1-ss(RE+.010,RE+.028,r))
             cg=(1-ss(.0100,.0136,x))*(1-ss(.0115,.0152,-x));fw=np.where(th>=mid,1.,0.)*.92*(1-ss(e-2,e+27,th))*(r>RE+.0004)*(1-ss(.0150,.0205,np.abs(x)))
-            s.lid[k]=dict(i=i,sx=sx,c=c,wu=wu*cg,wl=wl*cg,dth=dth,fw=fw,hp=rho(x)+.0021*np.clip(1-(np.abs(x)/.0135)**4,.45,1),r=r,near=(r<RE+.0045))
+            # the side of the lid that lies on the ball: it faces inwards. it may sink into the ball, it must never come out in front
+            q0=np.vstack([quad[:,[0,1,2]],quad[:,[0,2,3]]]);fn=np.cross(v[q0[:,1]]-v[q0[:,0]],v[q0[:,2]]-v[q0[:,0]]);vn=np.stack([np.bincount(q0.ravel(),np.repeat(fn[:,z_],3),n) for z_ in range(3)],1) if 'vn' not in locals() else vn;ni=vn[i];inn=((ni*p[i]).sum(1)/(np.linalg.norm(ni,axis=1)*r+1e-12)<-.05)&(r<RE+.0060)
+            s.lid[k]=dict(inn=inn,i=i,sx=sx,c=c,wu=wu*cg,wl=wl*cg,dth=dth,fw=fw,hp=rho(x)+.0021*np.clip(1-(np.abs(x)/.0135)**4,.45,1),r=r,near=(r<RE+.0045))
         y,z,x=b[:,1],b[:,2],np.abs(b[:,0])
         # jaw: everything under the lip line, thinning out into the cheek, the ear and the throat
         ph=np.degrees(np.arctan2(-(z-TMJ[2]),-(y-TMJ[1])));zl=np.interp(x,[0,.010,.018,.023,.0265,.04],[1.50240,1.50220,1.50185,1.50125,1.5012,1.5005]);front=1-ss(.0245,.052,x);wd=.10+.9*ss(-.135,-.075,y)+26*(1-front)
@@ -79,9 +81,10 @@ class Face:
         for k in 'LR':
             L=s.lid[k];bl=a.get('blink'+k,a.get('blink',0.));bp=max(bl,0.);i=L['i'];p=o[i]-L['c'];an=np.radians(L['dth']*bp+L['wu']*(-11*min(bl,0)-.55*gp*(1-bp))-L['wl']*gp*.30*(1-bp));c,n_=np.cos(an),np.sin(an);f,z=-p[:,1],p[:,2];p[:,2]=z*c+f*n_;p[:,1]=-(f*c-z*n_)
             h=np.hypot(p[:,1],p[:,2]);t_=h+(np.minimum(h,L['hp'])-h)*L['fw']*bp;kk=np.where(-p[:,1]>0,t_/np.maximum(h,1e-6),1.);p[:,1]*=kk;p[:,2]*=kk
-            r=np.linalg.norm(p,axis=1);gx,gz_=RE*np.sin(np.radians(a.get('gazey',0.))),-RE*np.sin(np.radians(gp));lim=RE+.0008+.0017*np.clip(1-np.hypot(p[:,0]-gx,p[:,2]-gz_)/.0095,0,1)**.55;k_=L['near']&(r<lim)&(-p[:,1]>0);p=p*np.where(k_,np.maximum(1.,lim/np.maximum(r,1e-6)),1.)[:,None]
+            r=np.linalg.norm(p,axis=1);gx,gz_=RE*np.sin(np.radians(a.get('gazey',0.))),-RE*np.sin(np.radians(gp));lim=RE+.0008+.0017*np.clip(1-np.hypot(p[:,0]-gx,p[:,2]-gz_)/.0095,0,1)**.55;k_=L['near']&(r<lim)&(-p[:,1]>0)&~L['inn'];p=p*np.where(k_,np.maximum(1.,lim/np.maximum(r,1e-6)),1.)[:,None]
             # the corners too: over the pink tissue, not through it
-            xs=p[:,0]*L['sx'];ry=np.hypot(p[:,1],p[:,2]);want=rho(xs)+.00055;k2=L['near']&(np.abs(xs)>.0085)&(np.abs(xs)<.0150)&(-p[:,1]>.0010)&(ry<want)&(ry>want-.0050);g_=np.where(k2,want/np.maximum(ry,1e-6),1.);p[:,1]*=g_;p[:,2]*=g_;o[i]=L['c']+p
+            xs=p[:,0]*L['sx'];ry=np.hypot(p[:,1],p[:,2]);want=rho(xs)+.00055;k2=L['near']&(np.abs(xs)>.0085)&(np.abs(xs)<.0150)&(-p[:,1]>.0010)&(ry<want)&(ry>want-.0050);g_=np.where(k2,want/np.maximum(ry,1e-6),1.);g_=np.where(L['inn'],1.,g_);p[:,1]*=g_;p[:,2]*=g_
+            r=np.linalg.norm(p,axis=1);sk=np.where(L['inn']&(-p[:,1]>0),np.minimum(1.,(RE-.0006)/np.maximum(r,1e-6)),1.);m_=ss(.02,.25,bp);p*=(1+(sk-1)*m_)[:,None];o[i]=L['c']+p
         return o
     def hinge(s,p,j):
         """the same turn for things bolted to the jaw (lower teeth, beard roots)"""

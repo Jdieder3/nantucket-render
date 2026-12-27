@@ -63,7 +63,7 @@ def skinmat(tile,deep=0.):
         v=m.n('TexVoronoi',{'Scale':620.,'Randomness':1.},feature='DISTANCE_TO_EDGE');m.put(v.inputs[0],m.rest());nor=m.bump(m.math('ADD',m.math('MULTIPLY',v.outputs['Distance'],.35),m.math('MULTIPLY',m.noise(240.,4.),.5)),.00022,.8)
     g=m.n('Gamma',{'Color':c,'Gamma':arg('skg',1.0)}).outputs[0]
     ro=m.math('SUBTRACT',arg('rough',.52)+(.07 if tile==2 else 0.),m.math('MULTIPLY',gr,.17))
-    return m.surf(m.bsdf(Base_Color=g,Subsurface_Weight=1.,Subsurface_Radius=SSR,Subsurface_Scale=sc,Subsurface_IOR=1.4,Subsurface_Anisotropy=.8,Roughness=ro,IOR=1.4,Specular_IOR_Level=.5,Coat_Weight=m.math('MULTIPLY',gr,arg('coat',.16) if tile<2 else .05),Coat_Roughness=.24,Normal=nor,Sheen_Weight=.05,Sheen_Roughness=.4))
+    return m.surf(m.bsdf(Base_Color=g,Subsurface_Weight=1.,Subsurface_Radius=SSR,Subsurface_Scale=m.math('MULTIPLY',m.attr('thin'),sc),Subsurface_IOR=1.4,Subsurface_Anisotropy=.8,Roughness=ro,IOR=1.4,Specular_IOR_Level=.5,Coat_Weight=m.math('MULTIPLY',gr,arg('coat',.16) if tile<2 else .05),Coat_Roughness=.24,Normal=nor,Sheen_Weight=.05,Sheen_Roughness=.4))
 def mouthmat():
     m=Mat('mouth');return m.surf(m.bsdf(Base_Color=(.33,.085,.075),Subsurface_Weight=1.,Subsurface_Radius=(1.,.25,.2),Subsurface_Scale=.004,Roughness=.28,Coat_Weight=.6,Coat_Roughness=.08,Normal=m.bump(m.noise(300.,3.),.0004,.6)))
 def hairmat(name,c0,c1,c2,rough=.22,rad=.45,rnd_=.0,coat=.0):
@@ -180,7 +180,9 @@ def cord(a,b,n=54,k=7,R=.0030,sag=.012):
 class Man:
     def __init__(s):
         s.c=c=Cast();z=c.z;say('actor read');s.col=(z['col3'].astype(np.float32)/255)**2.2
-        s.mats=[skinmat(0),skinmat(1),skinmat(2),mouthmat()];s.body=mesh('body',z['b3'],z['q3'],s.mats,dict(rest=z['b3'],col=s.col,grease=z['gr3'].astype(np.float32)/255*1.25),uv=z['uv3'].reshape(-1,2),mi=z['mi3'])
+        th=np.ones(len(z['b3']),np.float32)
+        for k in 'LR':l=c.F3.lid[k];th[l['i']]=np.minimum(th[l['i']],.04+.96*ss(RE+.0045,RE+.0120,l['r']))
+        s.mats=[skinmat(0),skinmat(1),skinmat(2),mouthmat()];s.body=mesh('body',z['b3'],z['q3'],s.mats,dict(rest=z['b3'],col=s.col,thin=th,grease=z['gr3'].astype(np.float32)/255*1.25),uv=z['uv3'].reshape(-1,2),mi=z['mi3'])
         bm,cm=eyemats();s.eye=[];
         for sd in 'LR':s.eye.append((mesh('ball'+sd,z['ei'],z['eq'],[bm],dict(col=z['ec'])),mesh('cornea'+sd,z['eo'],z['eoq'],[cm])))
         w,(cq,cc,tq)=c.wet(c.rg.solve({}),dict(ex={}));wm=Mat('wet');wm=wm.surf(wm.bsdf(Base_Color=wm.attr('col','Color'),Subsurface_Weight=.6,Subsurface_Radius=(1.,.35,.25),Subsurface_Scale=.0018,Roughness=.38,Coat_Weight=.35,Coat_Roughness=.12));s.wet=[(mesh('conj%d'%i,e[0],cq,[wm],dict(col=cc)),mesh('tear%d'%i,e[1],tq,[cm])) for i,e in enumerate(w)]

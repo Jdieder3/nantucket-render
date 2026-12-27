@@ -1,3 +1,2 @@
-1 for k in 1 2 3; do $BL --python py/shot.py -- frames=120 border=.24,.34,.84,.70 spp=40 mb=7 gb=5 tb=6 bump=1.9 sss=.0036 && break; done
-2 for k in 1 2 3; do $BL --python py/shot.py -- frames=306 border=.20,.26,.86,.70 spp=40 mb=7 gb=5 tb=6 bump=1.9 sss=.0036 && break; done
-3 for k in 1 2 3; do $BL --python py/shot.py -- frames=288 border=.20,.26,.86,.70 spp=40 mb=7 gb=5 tb=6 bump=1.9 sss=.0036 && break; done
+1 for k in 1 2 3; do $BL --python py/shot.py -- frames=288 border=.20,.26,.86,.70 spp=40 mb=7 gb=5 tb=6 bump=1.9 sss=.0036 && break; done
+2 for k in 1 2 3; do $BL --python py/shot.py -- frames=150,24 border=.24,.32,.86,.70 spp=40 mb=7 gb=5 tb=6 bump=1.9 sss=.0036 && break; done

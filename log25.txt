@@ -1063,3 +1063,40 @@ Fra:1 Mem:1962.49M (Peak 2222.07M) | Time:01:16.49 | Remaining:02:23.56 | Mem:14
 Fra:1 Mem:1962.49M (Peak 2222.07M) | Time:01:37.59 | Remaining:02:02.05 | Mem:1447.74M, Peak:1579.37M | Scene, ViewLayer | Sample 17/40
 Fra:1 Mem:1962.49M (Peak 2222.07M) | Time:01:58.65 | Remaining:01:40.68 | Mem:1447.74M, Peak:1579.37M | Scene, ViewLayer | Sample 21/40
 Fra:1 Mem:1962.49M (Peak 2222.07M) | Time:02:20.10 | Remaining:01:19.64 | Mem:1447.74M, Peak:1579.37M | Scene, ViewLayer | Sample 25/40
+Fra:1 Mem:1962.49M (Peak 2222.07M) | Time:02:41.26 | Remaining:00:58.37 | Mem:1447.74M, Peak:1579.37M | Scene, ViewLayer | Sample 29/40
+Fra:1 Mem:1962.49M (Peak 2222.07M) | Time:02:57.25 | Remaining:00:42.47 | Mem:1447.74M, Peak:1579.37M | Scene, ViewLayer | Sample 32/40
+Fra:1 Mem:1962.49M (Peak 2222.07M) | Time:03:18.48 | Remaining:00:21.23 | Mem:1447.74M, Peak:1579.37M | Scene, ViewLayer | Sample 36/40
+Fra:1 Mem:1974.42M (Peak 2222.07M) | Time:03:43.49 | Mem:1447.74M, Peak:1579.37M | Scene, ViewLayer | Sample 40/40
+Fra:1 Mem:1974.42M (Peak 2222.07M) | Time:03:43.49 | Mem:1447.74M, Peak:1579.37M | Scene, ViewLayer | Finished
+Saved: '/home/runner/work/_temp/out/f0206.exr'
+Time: 03:43.55 (Saving: 00:00.03)
+
+[1059 s] f0206 rendered in 224 s 0.52 MB
+[1060 s] posed in 1.1
+Fra:1 Mem:870.21M (Peak 870.21M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | body
+Fra:1 Mem:870.21M (Peak 870.21M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | corneaL
+Fra:1 Mem:883.57M (Peak 883.57M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ballR
+Fra:1 Mem:885.33M (Peak 885.33M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | corneaR
+Fra:1 Mem:910.80M (Peak 910.80M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | conj0
+Fra:1 Mem:911.74M (Peak 911.74M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | tear0
+Fra:1 Mem:911.80M (Peak 911.80M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | conj1
+Fra:1 Mem:911.59M (Peak 911.80M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | tear1
+Fra:1 Mem:911.87M (Peak 911.87M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | teeth
+Fra:1 Mem:1005.07M (Peak 1005.21M) | Time:00:00.18 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | shirt
+Fra:1 Mem:1005.07M (Peak 1005.21M) | Time:00:00.18 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | key
+Fra:1 Mem:1005.08M (Peak 1005.21M) | Time:00:00.18 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | fill
+Fra:1 Mem:1013.69M (Peak 1013.69M) | Time:00:00.18 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lc
+Fra:1 Mem:1015.28M (Peak 1015.28M) | Time:00:00.19 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ch
+Fra:1 Mem:1015.69M (Peak 1015.69M) | Time:00:00.19 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | kick
+Fra:1 Mem:1015.69M (Peak 1015.69M) | Time:00:00.19 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | moon
+Fra:1 Mem:1015.69M (Peak 1015.69M) | Time:00:00.19 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | rim
+Fra:1 Mem:1016.23M (Peak 1016.23M) | Time:00:00.19 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | eye
+Fra:1 Mem:1016.23M (Peak 1016.23M) | Time:00:00.19 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | bike
+Fra:1 Mem:1033.90M (Peak 1033.90M) | Time:00:00.19 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | legs
+Fra:1 Mem:1039.84M (Peak 1039.84M) | Time:00:00.19 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ar
+Fra:1 Mem:1084.12M (Peak 1084.12M) | Time:00:00.19 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | fz
+Fra:1 Mem:1098.89M (Peak 1100.78M) | Time:00:00.20 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | la
+Fra:1 Mem:1099.17M (Peak 1100.78M) | Time:00:00.20 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | br
+Fra:1 Mem:1099.50M (Peak 1100.78M) | Time:00:00.20 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | tache
+Fra:1 Mem:1110.68M (Peak 1112.08M) | Time:00:00.20 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | gloves
+Fra:1 Mem:1112.53M (Peak 1113.96M) | Time:00:00.20 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | beard

@@ -906,3 +906,11 @@ Fra:1 Mem:1552.15M (Peak 1552.16M) | Time:00:01.83 | Mem:1113.32M, Peak:1113.32M
 Fra:1 Mem:1552.15M (Peak 1552.16M) | Time:00:02.08 | Mem:1143.53M, Peak:1143.53M | Scene, ViewLayer | Updating Scene BVH | Building BVH 76%
 Fra:1 Mem:1552.15M (Peak 1552.16M) | Time:00:02.33 | Mem:1190.21M, Peak:1190.21M | Scene, ViewLayer | Updating Scene BVH | Building BVH 86%
 Fra:1 Mem:1552.15M (Peak 1552.16M) | Time:00:02.58 | Mem:1228.82M, Peak:1229.01M | Scene, ViewLayer | Updating Scene BVH | Building BVH 93%
+Fra:1 Mem:1552.15M (Peak 1552.16M) | Time:00:02.83 | Mem:1268.32M, Peak:1268.32M | Scene, ViewLayer | Updating Scene BVH | Building BVH 104%
+Fra:1 Mem:1552.15M (Peak 1552.16M) | Time:00:03.08 | Mem:1285.46M, Peak:1286.16M | Scene, ViewLayer | Updating Scene BVH | Building BVH 110%
+Fra:1 Mem:1552.15M (Peak 1552.16M) | Time:00:03.33 | Mem:1319.10M, Peak:1320.89M | Scene, ViewLayer | Updating Scene BVH | Building BVH 118%
+Fra:1 Mem:1552.15M (Peak 1552.16M) | Time:00:03.58 | Mem:1351.48M, Peak:1351.59M | Scene, ViewLayer | Updating Scene BVH | Building BVH 126%
+Fra:1 Mem:1552.15M (Peak 1552.16M) | Time:00:03.83 | Mem:1394.95M, Peak:1394.95M | Scene, ViewLayer | Updating Scene BVH | Building BVH 135%
+Fra:1 Mem:1552.15M (Peak 1552.16M) | Time:00:04.08 | Mem:1427.92M, Peak:1427.92M | Scene, ViewLayer | Updating Scene BVH | Building BVH 143%
+Terminated
+exit 143 after 327 s

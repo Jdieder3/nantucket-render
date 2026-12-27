@@ -1168,3 +1168,14 @@ Fra:1 Mem:1977.13M (Peak 2222.07M) | Time:02:13.78 | Remaining:02:53.07 | Mem:14
 Fra:1 Mem:1977.13M (Peak 2222.07M) | Time:02:43.10 | Remaining:02:22.27 | Mem:1456.50M, Peak:1573.48M | Scene, ViewLayer | Sample 21/40
 Fra:1 Mem:1977.13M (Peak 2222.07M) | Time:03:12.79 | Remaining:01:52.16 | Mem:1456.50M, Peak:1573.48M | Scene, ViewLayer | Sample 25/40
 Fra:1 Mem:1977.13M (Peak 2222.07M) | Time:03:42.97 | Remaining:01:22.35 | Mem:1456.50M, Peak:1573.48M | Scene, ViewLayer | Sample 29/40
+Fra:1 Mem:1977.13M (Peak 2222.07M) | Time:04:05.42 | Remaining:00:59.89 | Mem:1456.50M, Peak:1573.48M | Scene, ViewLayer | Sample 32/40
+Fra:1 Mem:1977.13M (Peak 2222.07M) | Time:04:34.96 | Remaining:00:29.90 | Mem:1456.50M, Peak:1573.48M | Scene, ViewLayer | Sample 36/40
+Fra:1 Mem:1995.23M (Peak 2222.07M) | Time:05:07.04 | Mem:1456.50M, Peak:1573.48M | Scene, ViewLayer | Sample 40/40
+Fra:1 Mem:1995.23M (Peak 2222.07M) | Time:05:07.04 | Mem:1456.50M, Peak:1573.48M | Scene, ViewLayer | Finished
+Saved: '/home/runner/work/_temp/out/f0297.exr'
+Time: 05:07.09 (Saving: 00:00.04)
+
+[1461 s] f0297 rendered in 307 s 0.60 MB
+
+Blender quit
+exit 0 after 1464 s

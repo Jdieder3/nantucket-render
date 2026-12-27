@@ -37,6 +37,13 @@ def arms(S_,rg,W,n=5200):
     R=S_.plant(lambda b:np.ones(len(b)),n,71);S_.A=A;r=rnd(n,4,72);sx=np.sign(R['b'][:,0]);ax=nz(np.stack([sx*.39,np.full(n,-.27),np.full(n,-.915)],1));out_=np.stack([sx*.4,np.full(n,.45),0*sx],1);d0=R['n']*.62+ax*.8+out_*.25;d1=R['n']*.22+ax*.9+out_*.55;return keepset(S_.v,R,bow(nz(d0+.6*(r[:,1:4]-.5)),nz(d1+.6*(r[:,1:4]-.5)),.006+.009*r[:,0],7,.0012,r),np.full(n,2.1e-5),r[:,0]*2-1)
 def chest(S_,n=1900):
     m=lambda b:np.exp(-((b[:,0]/.062)**2+((b[:,2]-1.300)/.062)**2))*(b[:,1]<-.03);R=S_.plant(m,n,81);r=rnd(n,4,82);x=R['b'][:,0];d0=R['n']*.8+np.stack([-x*6,0*x,-.6+0*x],1);d1=R['n']*.4+np.stack([-x*10,0*x,-.8+.4*(r[:,1])],1);return keepset(S_.v,R,bow(nz(d0+.9*(r[:,1:4]-.5)),nz(d1+1.1*(r[:,1:4]-.5)),.014+.016*r[:,0],9,.0050,r),np.full(n,4.6e-5),r[:,0]*2-1)
+def corners(S_,n=3400):
+    """the beard closes in round the lower lip: an uneven edge, higher towards the corners of the mouth"""
+    r0=np.random.default_rng(90)
+    def m(b):
+        x=np.abs(b[:,0]);jag=.0011*np.sin(b[:,0]*1900+1.)+.0008*np.sin(b[:,0]*4300+2.);zu=1.4928+.0082*np.clip(x/.0270,0,1.15)**2.3+jag;return ss(1.4885,1.4905,b[:,2])*ss(zu+.0008,zu-.0008,b[:,2])*(b[:,1]<-.118)*ss(.0345,.0325,x)*(b[:,2]<1.5020)*(1+1.2*ss(.010,.024,x))
+    R=S_.plant(m,n,91);r=rnd(n,4,92);x=R['b'][:,0];sx=np.sign(x);w=ss(.008,.024,np.abs(x))
+    d0=R['n']*.75+np.stack([sx*.28*w,-.10+0*x,-.60-.1*r[:,1]],1);d1=R['n']*.12+np.stack([sx*.10*w,.02+0*x,-1.+0*x],1);L=.0072+.0060*r[:,0]+.002*w;return keepset(S_.v,R,bow(nz(d0+.7*(r[:,1:4]-.5)),nz(d1+.6*(r[:,1:4]-.5)),L,8,.0009,r),np.full(n,5.0e-5),r[:,0]*2-1)
 def stand(v,s):
     """where those hairs are on a moved skin"""
     F=frame(v,s['T']);p=(v[s['T']]*s['B'][:,:,None]).sum(1);return (np.einsum('nmj,njk->nmk',s['off'],F)+p[:,None]).astype(np.float32)

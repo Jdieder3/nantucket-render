@@ -14,7 +14,7 @@ class Cast:
         s.h={}
         for n in('hm','hw','ht'):
             q={k[3:]:h[k] for k in h.files if k.startswith(n+'_')};q['m2']=int(q['m2']);s.h[n]=q
-        s.sh={n:{k[3:]:h[k] for k in h.files if k.startswith(n+'_')} for n in('br','la','fz','ar','ch')}
+        s.sh={n:{k[3:]:h[k] for k in h.files if k.startswith(n+'_')} for n in('br','la','fz','ar','ch','lc')}
     def bones(s,a):
         P={k:eul(*v) for k,v in a['P'].items()};r=np.array(a['root'],float);T=s.rg.solve(P,r)
         for sd in 'LR':s.rg.arm(T,P,sd,a['wr'][sd],a['pole'][sd],a.get('tw',{}).get(sd,0.))

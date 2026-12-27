@@ -199,7 +199,7 @@ class Man:
             o['cord']=cord(o['shirt'][s.pin[0]]+[0,-.004,0],o['shirt'][s.pin[1]]+[0,-.004,0])[0]
             for i,e in enumerate(c.wet(T,a)[0]):o['c%d'%i],o['w%d'%i]=e
             return o,T
-        s.short=[n for n in('br','la','fz','ar','ch')]
+        s.short=[n for n in('br','la','fz','ar','ch','lc')]
         if d is None:o,T=places(a,G,shirt);V=dict.fromkeys(o)
         else:o,T=places(a,G,shirt);p,_=places(*d[0]);q,_=places(*d[1]);V={k:(q[k]-p[k])/(2*shut) for k in o}
         s.T=T;move(s.body,o['body'],V['body']);move(s.teeth,o['teeth'],V['teeth']);move(s.shirt,o['shirt'],V['shirt']);move(s.cord,o['cord'],V['cord'])
@@ -207,7 +207,7 @@ class Man:
         for i in(0,1):move(s.wet[i][0],o['c%d'%i],V['c%d'%i]);move(s.wet[i][1],o['w%d'%i],V['w%d'%i])
         if s.hm is None:
             H=c.h;r=lambda h,b:b*(1+.16*h['tone'].clip(-2,2));s.hm={'hm':strands('mullet',o['hm'],r(H['hm'],arg('rm',4.6e-5)),s.mh[0],H['hm']['tone'],H['hm']['lt']),'hw':strands('beard',o['hw'],r(H['hw'],arg('rw',5.4e-5)),s.mh[1],H['hw']['tone'],H['hw']['lt']),'ht':strands('tache',o['ht'],r(H['ht'],5.6e-5),s.mh[2],H['ht']['tone'],H['ht']['lt'])}
-            for n,mt in(('br',3),('la',4),('fz',5),('ar',6),('ch',7)):q=c.sh[n];s.hm[n]=strands(n,o[n],q['rad']*arg('r'+n,1.),s.mh[mt],q['tone'],tip=.15)
+            for n,mt in(('br',3),('la',4),('fz',5),('ar',6),('ch',7),('lc',1)):q=c.sh[n];s.hm[n]=strands(n,o[n],q['rad']*arg('r'+n,1.),s.mh[mt],q['tone'],tip=.15)
         else:
             for n in s.hm:hset(s.hm[n],o[n],V[n])
         if d is not None:

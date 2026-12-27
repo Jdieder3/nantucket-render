@@ -21,6 +21,8 @@ if __name__=='__main__':
     gloves()
     if arg('env',1):e=filmgeo('env');e.visible_camera=False;e.visible_diffuse=False;e.visible_shadow=False
     o=camera((0,-2,1.6),(0,0,1.6),40.,2.8,2.);S.render.use_motion_blur=arg('mb_',1)>0;S.render.motion_blur_shutter=.5;say('scene in')
+    if 'border' in A:
+        q=[float(x) for x in A['border'].split(',')];R=S.render;R.use_border=True;R.use_crop_to_border=True;R.border_min_x,R.border_max_x=q[0],q[2];R.border_min_y,R.border_max_y=1-q[3],1-q[1]
     sh=.25                                                                 # half the shutter, in frames
     for i in fr:
         if os.path.exists(os.path.join(OUT,'f%04d.exr'%i)):continue

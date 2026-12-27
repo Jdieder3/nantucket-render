@@ -15,7 +15,7 @@ def beard(b):
     x,y,z=np.abs(b[:,0]),b[:,1],b[:,2]
     top=np.interp(x,[0,.026,.034,.044,.056,.064,.071,.080],[1.4958,1.4958,1.512,1.519,1.530,1.545,1.565,1.575])       # the line across the cheek
     w=ss(.004,-.004,z-top)*(1-ss(-.052,-.040,y))
-    bot=np.interp(-y,[.04,.06,.09,.11,.13],[1.470,1.452,1.432,1.430,1.432]);w*=ss(-.006,.004,z-bot)
+    bot=np.interp(-y,[.04,.06,.09,.11,.13],[1.480,1.464,1.447,1.445,1.447]);w*=ss(-.006,.004,z-bot)
     lip=ss(1.4918,1.4934,z)*ss(1.5125,1.5110,z)*ss(.0290,.0265,x)*(y<-.125);w*=1-lip
     w=w*(1-.45*np.exp(-((x-.0170)/.005)**2-((z-1.4850)/.0050)**2)*(y<-.13))*(1+2.6*np.exp(-((z-1.4845)/.0090)**2)*ss(.034,.026,x)*(y<-.12))                                                 # the bare spots either side under the lip
     return np.clip(w,0,3)*(z<1.60)*(y>-.17)*(z>1.42)*(~onear(b))
@@ -33,7 +33,7 @@ class Skin:
 def nz(a):return a/(np.linalg.norm(a,axis=-1,keepdims=True)+1e-12)
 def balls():
     """what the hair must not go through, on the still figure: (name of the bone it moves with, centre, radii)"""
-    k=1.13;h=lambda c:HP+(np.array(c,float)-HP)*k
+    k=HS;h=lambda c:HP+(np.array(c,float)-HP)*k
     L=[('head',h((0,-.044,1.6005)),np.array([.0765,.0995,.0830])*k),('head',h((0,-.088,1.548)),np.array([.058,.058,.088])*k),('head',h((0,-.100,1.490)),np.array([.050,.044,.036])*k)]
     for sx in(1,-1):L+=[('head',h((sx*.081,-.036,1.571)),np.array([.011,.021,.032])*k),('chest',np.array([sx*.150,.014,1.366]),np.array([.080,.074,.066])),('chest',np.array([sx*.072,.022,1.402]),np.array([.074,.052,.042]))]
     L+=[('neck2',np.array([0,-.016,1.470]),np.array([.066,.070,.085])),('neck1',np.array([0,.000,1.425]),np.array([.072,.072,.060])),('chest',np.array([0,.012,1.285]),np.array([.185,.112,.135]))]

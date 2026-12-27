@@ -25,7 +25,7 @@ class Cast:
         """both balls: list of functions local -> world as (rotation, centre) pairs"""
         H=T['head'];o=[]
         for sx in(1,-1):
-            R=eul(gaze[1],gaze[0]-sx*verge,0);c=bighead((EYE*np.array([sx,1,1]))[None])[0];o.append((H[:3,:3]@R*1.13,(H@np.append(c,1))[:3]))
+            R=eul(gaze[1],gaze[0]-sx*verge,0);c=bighead((EYE*np.array([sx,1,1]))[None])[0];o.append((H[:3,:3]@R*EYS,(H@np.append(c,1))[:3]))
         return o
     def wet(s,T,a):
         """the parts of the eyes that go with the head: pink corners (sinks back when the lid shuts) and the line of water"""
@@ -33,7 +33,7 @@ class Cast:
         for k,sx in(('L',1),('R',-1)):
             t,tq=tear(a['ex'].get('blink'+k,a['ex'].get('blink',0.)),a['ex'].get('gazep',0.));e=[]
             bp=max(a['ex'].get('blink'+k,a['ex'].get('blink',0.)),0.)
-            for p in(cv*np.array([1,1-.32*bp,1-.32*bp]),t):q=bighead((EYE*np.array([sx,1,1]))[None])[0]+p*np.array([sx,1,1])*1.13;e.append((q@H[:3,:3].T+H[:3,3]).astype(np.float32))
+            for p in(cv*np.array([1,1-.32*bp,1-.32*bp]),t):q=bighead((EYE*np.array([sx,1,1]))[None])[0]+p*np.array([sx,1,1])*EYS;e.append((q@H[:3,:3].T+H[:3,3]).astype(np.float32))
             o.append(e)
         return o,(cq,cc,tq)
     def teeth(s,T,a):

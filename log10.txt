@@ -543,3 +543,11 @@ Fra:1 Mem:2084.36M (Peak 2221.98M) | Time:02:28.60 | Remaining:03:13.36 | Mem:15
 Fra:1 Mem:2084.36M (Peak 2221.98M) | Time:03:01.65 | Remaining:02:39.21 | Mem:1574.60M, Peak:1584.27M | Scene, ViewLayer | Sample 21/40
 Fra:1 Mem:2084.36M (Peak 2221.98M) | Time:03:34.59 | Remaining:02:05.34 | Mem:1574.60M, Peak:1584.27M | Scene, ViewLayer | Sample 25/40
 Fra:1 Mem:2084.36M (Peak 2221.98M) | Time:04:07.52 | Remaining:01:31.73 | Mem:1574.60M, Peak:1584.27M | Scene, ViewLayer | Sample 29/40
+Fra:1 Mem:2084.36M (Peak 2221.98M) | Time:04:32.90 | Remaining:01:06.80 | Mem:1574.60M, Peak:1584.27M | Scene, ViewLayer | Sample 32/40
+Fra:1 Mem:2084.36M (Peak 2221.98M) | Time:05:05.02 | Remaining:00:33.25 | Mem:1574.60M, Peak:1584.27M | Scene, ViewLayer | Sample 36/40
+Fra:1 Mem:2147.64M (Peak 2242.57M) | Time:05:48.27 | Mem:1574.60M, Peak:1584.27M | Scene, ViewLayer | Sample 40/40
+Fra:1 Mem:2147.64M (Peak 2242.57M) | Time:05:48.27 | Mem:1574.60M, Peak:1584.27M | Scene, ViewLayer | Finished
+Saved: '/home/runner/work/_temp/out/f0092.exr'
+Time: 05:48.39 (Saving: 00:00.10)
+
+[1377 s] f0092 rendered in 348 s 0.77 MB

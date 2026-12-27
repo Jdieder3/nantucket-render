@@ -843,3 +843,11 @@ Fra:1 Mem:2084.36M (Peak 2221.98M) | Time:06:49.97 | Remaining:02:32.76 | Mem:15
 Fra:1 Mem:2084.36M (Peak 2221.98M) | Time:07:17.62 | Remaining:02:04.95 | Mem:1570.95M, Peak:1580.63M | Scene, ViewLayer | Sample 31/40
 Fra:1 Mem:2084.36M (Peak 2221.98M) | Time:07:31.85 | Remaining:01:51.15 | Mem:1570.95M, Peak:1580.63M | Scene, ViewLayer | Sample 32/40
 Fra:1 Mem:2084.36M (Peak 2221.98M) | Time:07:58.89 | Remaining:01:23.23 | Mem:1570.95M, Peak:1580.63M | Scene, ViewLayer | Sample 34/40
+Fra:1 Mem:2084.36M (Peak 2221.98M) | Time:08:26.30 | Remaining:00:55.45 | Mem:1570.95M, Peak:1580.63M | Scene, ViewLayer | Sample 36/40
+Fra:1 Mem:2084.36M (Peak 2221.98M) | Time:08:53.42 | Remaining:00:27.69 | Mem:1570.95M, Peak:1580.63M | Scene, ViewLayer | Sample 38/40
+Fra:1 Mem:2147.64M (Peak 2242.57M) | Time:09:41.17 | Mem:1570.95M, Peak:1580.63M | Scene, ViewLayer | Sample 40/40
+Fra:1 Mem:2147.64M (Peak 2242.57M) | Time:09:41.17 | Mem:1570.95M, Peak:1580.63M | Scene, ViewLayer | Finished
+Saved: '/home/runner/work/_temp/out/f0196.exr'
+Time: 09:41.29 (Saving: 00:00.10)
+
+[2437 s] f0196 rendered in 581 s 0.92 MB

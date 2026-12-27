@@ -1291,3 +1291,14 @@ Fra:1 Mem:1974.82M (Peak 2222.07M) | Time:02:18.17 | Remaining:02:58.74 | Mem:14
 Fra:1 Mem:1974.82M (Peak 2222.07M) | Time:02:49.23 | Remaining:02:27.63 | Mem:1462.10M, Peak:1581.40M | Scene, ViewLayer | Sample 21/40
 Fra:1 Mem:1974.82M (Peak 2222.07M) | Time:03:20.91 | Remaining:01:56.91 | Mem:1462.10M, Peak:1581.40M | Scene, ViewLayer | Sample 25/40
 Fra:1 Mem:1974.82M (Peak 2222.07M) | Time:03:51.46 | Remaining:01:25.50 | Mem:1462.10M, Peak:1581.40M | Scene, ViewLayer | Sample 29/40
+Fra:1 Mem:1974.82M (Peak 2222.07M) | Time:04:15.62 | Remaining:01:02.39 | Mem:1462.10M, Peak:1581.40M | Scene, ViewLayer | Sample 32/40
+Fra:1 Mem:1974.82M (Peak 2222.07M) | Time:04:46.78 | Remaining:00:31.19 | Mem:1462.10M, Peak:1581.40M | Scene, ViewLayer | Sample 36/40
+Fra:1 Mem:1991.94M (Peak 2222.07M) | Time:05:20.97 | Mem:1462.10M, Peak:1581.40M | Scene, ViewLayer | Sample 40/40
+Fra:1 Mem:1991.94M (Peak 2222.07M) | Time:05:20.97 | Mem:1462.10M, Peak:1581.40M | Scene, ViewLayer | Finished
+Saved: '/home/runner/work/_temp/out/f0282.exr'
+Time: 05:21.03 (Saving: 00:00.04)
+
+[1545 s] f0282 rendered in 321 s 0.45 MB
+
+Blender quit
+exit 0 after 1548 s

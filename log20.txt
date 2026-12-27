@@ -1205,3 +1205,12 @@ Fra:1 Mem:1976.58M (Peak 2222.07M) | Time:03:37.98 | Remaining:02:06.39 | Mem:14
 Fra:1 Mem:1976.58M (Peak 2222.07M) | Time:04:11.29 | Remaining:01:32.53 | Mem:1459.82M, Peak:1577.36M | Scene, ViewLayer | Sample 29/40
 Fra:1 Mem:1976.58M (Peak 2222.07M) | Time:04:36.48 | Remaining:01:07.28 | Mem:1459.82M, Peak:1577.36M | Scene, ViewLayer | Sample 32/40
 Fra:1 Mem:1976.58M (Peak 2222.07M) | Time:05:09.77 | Remaining:00:33.60 | Mem:1459.82M, Peak:1577.36M | Scene, ViewLayer | Sample 36/40
+Fra:1 Mem:1994.45M (Peak 2222.07M) | Time:05:49.24 | Mem:1459.82M, Peak:1577.36M | Scene, ViewLayer | Sample 40/40
+Fra:1 Mem:1994.45M (Peak 2222.07M) | Time:05:49.24 | Mem:1459.82M, Peak:1577.36M | Scene, ViewLayer | Finished
+Saved: '/home/runner/work/_temp/out/f0292.exr'
+Time: 05:49.30 (Saving: 00:00.04)
+
+[1658 s] f0292 rendered in 349 s 0.56 MB
+
+Blender quit
+exit 0 after 1659 s

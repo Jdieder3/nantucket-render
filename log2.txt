@@ -261,3 +261,13 @@ Fra:1 Mem:1962.25M (Peak 2214.82M) | Time:00:10.99 | Remaining:02:32.82 | Mem:14
 Fra:1 Mem:1962.25M (Peak 2214.82M) | Time:00:40.47 | Remaining:01:55.03 | Mem:1435.29M, Peak:1559.90M | Scene, ViewLayer | Sample 9/40
 Fra:1 Mem:1962.25M (Peak 2214.82M) | Time:01:09.99 | Remaining:01:25.12 | Mem:1435.29M, Peak:1559.90M | Scene, ViewLayer | Sample 17/40
 Fra:1 Mem:1962.25M (Peak 2214.82M) | Time:01:39.43 | Remaining:00:55.41 | Mem:1435.29M, Peak:1559.90M | Scene, ViewLayer | Sample 25/40
+Fra:1 Mem:1962.25M (Peak 2214.82M) | Time:02:05.36 | Remaining:00:29.57 | Mem:1435.29M, Peak:1559.90M | Scene, ViewLayer | Sample 32/40
+Fra:1 Mem:1977.14M (Peak 2214.82M) | Time:02:39.17 | Mem:1435.29M, Peak:1559.90M | Scene, ViewLayer | Sample 40/40
+Fra:1 Mem:1977.14M (Peak 2214.82M) | Time:02:39.17 | Mem:1435.29M, Peak:1559.90M | Scene, ViewLayer | Finished
+Saved: '/home/runner/work/_temp/out/f0024.exr'
+Time: 02:39.23 (Saving: 00:00.03)
+
+[371 s] f0024 rendered in 159 s 0.26 MB
+
+Blender quit
+exit 0 after 373 s

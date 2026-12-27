@@ -130,3 +130,12 @@ Fra:1 Mem:1955.23M (Peak 2210.69M) | Time:00:42.41 | Remaining:02:01.28 | Mem:14
 Fra:1 Mem:1955.23M (Peak 2210.69M) | Time:01:13.03 | Remaining:01:29.07 | Mem:1442.98M, Peak:1570.49M | Scene, ViewLayer | Sample 17/40
 Fra:1 Mem:1955.23M (Peak 2210.69M) | Time:01:43.79 | Remaining:00:57.95 | Mem:1442.98M, Peak:1570.49M | Scene, ViewLayer | Sample 25/40
 Fra:1 Mem:1955.23M (Peak 2210.69M) | Time:02:10.75 | Remaining:00:30.88 | Mem:1442.98M, Peak:1570.49M | Scene, ViewLayer | Sample 32/40
+Fra:1 Mem:1968.90M (Peak 2210.69M) | Time:02:45.63 | Mem:1442.98M, Peak:1570.49M | Scene, ViewLayer | Sample 40/40
+Fra:1 Mem:1968.90M (Peak 2210.69M) | Time:02:45.63 | Mem:1442.98M, Peak:1570.49M | Scene, ViewLayer | Finished
+Saved: '/home/runner/work/_temp/out/f0120.exr'
+Time: 02:45.68 (Saving: 00:00.03)
+
+[172 s] f0120 rendered in 166 s 0.40 MB
+
+Blender quit
+exit 0 after 173 s

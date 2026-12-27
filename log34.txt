@@ -1324,3 +1324,13 @@ Fra:1 Mem:2084.36M (Peak 2221.98M) | Time:10:23.58 | Remaining:01:28.07 | Mem:15
 Fra:1 Mem:2084.36M (Peak 2221.98M) | Time:10:40.90 | Remaining:01:10.42 | Mem:1575.06M, Peak:1584.73M | Scene, ViewLayer | Sample 36/40
 Fra:1 Mem:2084.36M (Peak 2221.98M) | Time:10:58.54 | Remaining:00:52.82 | Mem:1575.06M, Peak:1584.73M | Scene, ViewLayer | Sample 37/40
 Fra:1 Mem:2084.36M (Peak 2221.98M) | Time:11:16.10 | Remaining:00:35.21 | Mem:1575.06M, Peak:1584.73M | Scene, ViewLayer | Sample 38/40
+Fra:1 Mem:2084.36M (Peak 2221.98M) | Time:11:33.67 | Remaining:00:17.60 | Mem:1575.06M, Peak:1584.73M | Scene, ViewLayer | Sample 39/40
+Fra:1 Mem:2147.64M (Peak 2242.57M) | Time:12:11.95 | Mem:1575.06M, Peak:1584.73M | Scene, ViewLayer | Sample 40/40
+Fra:1 Mem:2147.64M (Peak 2242.57M) | Time:12:11.95 | Mem:1575.06M, Peak:1584.73M | Scene, ViewLayer | Finished
+Saved: '/home/runner/work/_temp/out/f0278.exr'
+Time: 12:12.09 (Saving: 00:00.11)
+
+[4510 s] f0278 rendered in 732 s 1.03 MB
+
+Blender quit
+exit 0 after 4512 s

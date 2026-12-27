@@ -335,3 +335,14 @@ Fra:1 Mem:2084.45M (Peak 2222.07M) | Time:10:32.73 | Remaining:01:50.34 | Mem:15
 Fra:1 Mem:2084.45M (Peak 2222.07M) | Time:10:50.65 | Remaining:01:31.88 | Mem:1571.78M, Peak:1581.45M | Scene, ViewLayer | Sample 35/40
 Fra:1 Mem:2084.45M (Peak 2222.07M) | Time:11:08.64 | Remaining:01:13.46 | Mem:1571.78M, Peak:1581.45M | Scene, ViewLayer | Sample 36/40
 Fra:1 Mem:2084.45M (Peak 2222.07M) | Time:11:26.85 | Remaining:00:55.08 | Mem:1571.78M, Peak:1581.45M | Scene, ViewLayer | Sample 37/40
+Fra:1 Mem:2084.45M (Peak 2222.07M) | Time:11:45.09 | Remaining:00:36.71 | Mem:1571.78M, Peak:1581.45M | Scene, ViewLayer | Sample 38/40
+Fra:1 Mem:2084.45M (Peak 2222.07M) | Time:12:03.25 | Remaining:00:18.35 | Mem:1571.78M, Peak:1581.45M | Scene, ViewLayer | Sample 39/40
+Fra:1 Mem:2147.73M (Peak 2242.66M) | Time:12:41.99 | Mem:1571.78M, Peak:1581.45M | Scene, ViewLayer | Sample 40/40
+Fra:1 Mem:2147.73M (Peak 2242.66M) | Time:12:41.99 | Mem:1571.78M, Peak:1581.45M | Scene, ViewLayer | Finished
+Saved: '/home/runner/work/_temp/out/f0317.exr'
+Time: 12:42.12 (Saving: 00:00.11)
+
+[1530 s] f0317 rendered in 762 s 1.49 MB
+
+Blender quit
+exit 0 after 1532 s

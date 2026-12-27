@@ -100,3 +100,16 @@ Fra:1 Mem:1555.86M (Peak 1816.85M) | Time:00:38.97 | Remaining:01:35.28 | Mem:10
 Fra:1 Mem:1555.86M (Peak 1816.85M) | Time:00:50.50 | Remaining:01:22.71 | Mem:1070.20M, Peak:1203.24M | Scene, ViewLayer | Sample 64/176
 Fra:1 Mem:1555.86M (Peak 1816.85M) | Time:01:02.05 | Remaining:01:10.57 | Mem:1070.20M, Peak:1203.24M | Scene, ViewLayer | Sample 80/176
 Fra:1 Mem:1555.86M (Peak 1816.85M) | Time:01:13.63 | Remaining:00:58.66 | Mem:1070.20M, Peak:1203.24M | Scene, ViewLayer | Sample 96/176
+Fra:1 Mem:1555.86M (Peak 1816.85M) | Time:01:25.11 | Remaining:00:46.78 | Mem:1070.20M, Peak:1203.24M | Scene, ViewLayer | Sample 112/176
+Fra:1 Mem:1555.86M (Peak 1816.85M) | Time:01:36.53 | Remaining:00:34.98 | Mem:1070.20M, Peak:1203.24M | Scene, ViewLayer | Sample 128/176
+Fra:1 Mem:1555.86M (Peak 1816.85M) | Time:01:47.97 | Remaining:00:23.27 | Mem:1070.20M, Peak:1203.24M | Scene, ViewLayer | Sample 144/176
+Fra:1 Mem:1555.86M (Peak 1816.85M) | Time:01:59.58 | Remaining:00:11.63 | Mem:1070.20M, Peak:1203.24M | Scene, ViewLayer | Sample 160/176
+Fra:1 Mem:1567.20M (Peak 1816.85M) | Time:02:14.99 | Mem:1070.20M, Peak:1203.24M | Scene, ViewLayer | Sample 176/176
+Fra:1 Mem:1567.20M (Peak 1816.85M) | Time:02:14.99 | Mem:1070.20M, Peak:1203.24M | Scene, ViewLayer | Finished
+Saved: '/home/runner/work/_temp/out/h5.exr'
+Time: 02:15.02 (Saving: 00:00.02)
+
+[140 s] h5 rendered in 135 s 0.17 MB
+
+Blender quit
+exit 0 after 142 s

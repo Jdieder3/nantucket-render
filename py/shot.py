@@ -23,9 +23,13 @@ if __name__=='__main__':
     o=camera((0,-2,1.6),(0,0,1.6),40.,2.8,2.);S.render.use_motion_blur=arg('mb_',1)>0;S.render.motion_blur_shutter=.5;say('scene in')
     if 'border' in A:
         q=[float(x) for x in A['border'].split(',')];R=S.render;R.use_border=True;R.use_crop_to_border=True;R.border_min_x,R.border_max_x=q[0],q[2];R.border_min_y,R.border_max_y=1-q[3],1-q[1]
+    BX=np.load(DAT+'/boxes.npy') if arg('boxes',0) else None
+    if BX is not None:S.render.use_border=True;S.render.use_crop_to_border=True
     sh=.25                                                                 # half the shutter, in frames
     for i in fr:
         if os.path.exists(os.path.join(OUT,'f%04d.exr'%i)):continue
         P=lambda f:ACT.act(f/30.,ACT.cam(f/30.)['pos'],M.c.rg);t1=time.time();c=ACT.cam(i/30.);G,s=sim.all(i);ga,sa=sim.all(i-sh);gb,sb=sim.all(i+sh);T=M.pose(P(i),G,s,((P(i-sh),ga,sa),(P(i+sh),gb,sb)),sh/30.)
         eye=(T['head']@np.append(bighead((EYE*np.array([1,1,1]))[None])[0],1))[:3];eyr=(T['head']@np.append(bighead((EYE*np.array([-1,1,1]))[None])[0],1))[:3];near=min((eye-c['pos'])@c['f'],(eyr-c['pos'])@c['f'])-.012;w=ss(.55,1.0,i/30.);fo=near*w+(c['dist']-.03)*(1-w) if i/30.<1.0 else near
-        aim(o,c['pos'],c['at'],c['fov'],c['fst'],float(fo));S.cycles.seed=1000+i;say('posed in %.1f'%(time.time()-t1));snap('f%04d'%i)
+        aim(o,c['pos'],c['at'],c['fov'],c['fst'],float(fo));S.cycles.seed=1000+i
+        if BX is not None:q=BX[i];R=S.render;R.border_min_x,R.border_max_x=(q[0]+.02)/1080.,(q[2]+.02)/1080.;R.border_min_y,R.border_max_y=1-(q[3]-.02)/1920.,1-(q[1]-.02)/1920.
+        say('posed in %.1f'%(time.time()-t1));snap('f%04d'%i)

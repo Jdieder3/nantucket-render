@@ -2,7 +2,7 @@
 import numpy as np,copy,re,os
 from morph import ss
 from actor import eul
-T0=7.2;FPS=30;LEN=10.4;NF=312
+T0=7.2;FPS=30;LEN=10.4;NF=322
 HERE=os.path.dirname(os.path.abspath(__file__))
 def key(K,sm=.030,ten=.5):
     """keys (t,v..) -> function: cubic through the keys, then a short blur so nothing starts or stops dead"""

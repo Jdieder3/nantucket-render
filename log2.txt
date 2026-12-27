@@ -1299,3 +1299,14 @@ Fra:1 Mem:1978.79M (Peak 2222.07M) | Time:02:26.29 | Remaining:03:09.55 | Mem:14
 Fra:1 Mem:1978.79M (Peak 2222.07M) | Time:02:59.38 | Remaining:02:36.69 | Mem:1460.05M, Peak:1575.37M | Scene, ViewLayer | Sample 21/40
 Fra:1 Mem:1978.79M (Peak 2222.07M) | Time:03:31.40 | Remaining:02:03.12 | Mem:1460.05M, Peak:1575.37M | Scene, ViewLayer | Sample 25/40
 Fra:1 Mem:1978.79M (Peak 2222.07M) | Time:04:03.19 | Remaining:01:29.89 | Mem:1460.05M, Peak:1575.37M | Scene, ViewLayer | Sample 29/40
+Fra:1 Mem:1978.79M (Peak 2222.07M) | Time:04:27.68 | Remaining:01:05.37 | Mem:1460.05M, Peak:1575.37M | Scene, ViewLayer | Sample 32/40
+Fra:1 Mem:1978.79M (Peak 2222.07M) | Time:04:59.40 | Remaining:00:32.57 | Mem:1460.05M, Peak:1575.37M | Scene, ViewLayer | Sample 36/40
+Fra:1 Mem:1997.59M (Peak 2222.07M) | Time:05:34.63 | Mem:1460.05M, Peak:1575.37M | Scene, ViewLayer | Sample 40/40
+Fra:1 Mem:1997.59M (Peak 2222.07M) | Time:05:34.63 | Mem:1460.05M, Peak:1575.37M | Scene, ViewLayer | Finished
+Saved: '/home/runner/work/_temp/out/f0310.exr'
+Time: 05:34.69 (Saving: 00:00.04)
+
+[1536 s] f0310 rendered in 335 s 0.77 MB
+
+Blender quit
+exit 0 after 1537 s

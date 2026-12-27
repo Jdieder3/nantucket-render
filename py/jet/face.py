@@ -94,7 +94,7 @@ def eyeball(nr=54,ns=192,seed=3):
     """inner ball (white, iris, hole) and the clear skin over it. looks down -y, centre at 0"""
     al=np.radians(IRIS);rl=RE*np.sin(al);yl=RE*np.cos(al);rng=np.random.default_rng(seed);ph=np.linspace(0,2*np.pi,ns,endpoint=False)
     # inner: pupil centre -> iris -> limbus -> back
-    rp=.0030*np.sin(al)/np.sin(np.radians(29.));R=[];K=[]
+    rp=.0035*np.sin(al)/np.sin(np.radians(29.));R=[];K=[]
     for t in np.linspace(0,1,5):R.append((rp*t*.98,-(yl-.0042)));K.append(-1.)
     for t in np.linspace(0,1,26):r=rp+(rl*1.01-rp)*t;R.append((r,-(yl-.0016-.0011*np.sin(np.pi*t)*.8-.0006*(1-t))));K.append(t)
     for a in np.linspace(al,np.pi-.02,nr):R.append((RE*.9975*np.sin(a),-RE*.9975*np.cos(a)));K.append(2+(a-al))
@@ -109,7 +109,7 @@ def eyeball(nr=54,ns=192,seed=3):
     for i,k in enumerate(K):
         if k<0:C[i]=(.004,.004,.005)
         elif k<=1:
-            fib=np.clip(.5+.55*(f1*(1-k)+f2*.8+f3*.55),0,1)[:,None];base=np.array([.045,.24,.60])*(1-fib)+np.array([.32,.68,.95])*fib;col=np.exp(-((k-.13)/.11)**2);base=base*(1-.55*col)+np.array([.72,.66,.42])*.55*col;rim=ss(.80,1.0,k);base=base*(1-.90*rim)+np.array([.010,.028,.060])*.90*rim;C[i]=base*(.35+.65*ss(0,.10,k))
+            fib=np.clip(.5+.55*(f1*(1-k)+f2*.8+f3*.55),0,1)[:,None];base=np.array([.020,.17,.52])*(1-fib)+np.array([.17,.50,.90])*fib;col=np.exp(-((k-.13)/.11)**2);base=base*(1-.55*col)+np.array([.72,.66,.42])*.55*col;rim=ss(.80,1.0,k);base=base*(1-.90*rim)+np.array([.010,.028,.060])*.90*rim;C[i]=base*(.35+.65*ss(0,.10,k))
         else:
             a=k-2;w=np.array([.88,.862,.835]);red=.55*np.clip(a*1.1-.25,0,1)*(.6+.4*np.abs(np.cos(ph)))[:,None];C[i]=w*(1-red*np.array([.06,.34,.36]));lim=np.exp(-(a/.075)**2);C[i]=C[i]*(1-.55*lim)+np.array([.10,.12,.15])*.55*lim
     # outer: cornea and film
@@ -143,5 +143,5 @@ def teeth(D):
         k=R==r
         if k.sum()>1000:gum|=k;low[k]=1-ss(-.0060,.0040,v[k,2])
         else:low[k]=float(v[k,2].min()<-.009)
-    c=np.where(gum[:,None],np.array([.44,.125,.115]),np.array([.86,.82,.70]));w=v*np.array([1.00,.96,1.0])+np.array([0,-.1436+.0338*.96,1.4990]);from pv import quads
+    c=np.where(gum[:,None],np.array([.44,.125,.115]),np.array([.86,.82,.70]));w=v*np.array([1.20,1.02,1.10])+np.array([0,-.1452+.0338*1.02,1.4990]);from pv import quads
     return w,quads(l,n),c,low

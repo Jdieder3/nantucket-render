@@ -21,11 +21,11 @@ def lashes(S_,F):
     raw_=F.v;res=[]
     for k,sx in(('L',1),('R',-1)):
         c=EYE*np.array([sx,1,1]);r=np.random.default_rng(50+sx)
-        for upp,n,L0 in((1,210,.0080),(0,110,.0040)):
+        for upp,n,L0 in((1,250,.0118),(0,110,.0050)):
             xs=(np.linspace(-.0118,.0128,n)+r.normal(0,.0001,n))*EK;th=np.radians(lidline(xs,_U_) + 1.5 if upp else lidline(xs,_L_)-1.5);rr=RE+.0011;f=np.sqrt(np.maximum(1e-8,rr**2-xs**2))
             tgt=c+np.stack([xs*sx,-f*np.cos(th),f*np.sin(th)],1);sel=np.nonzero((np.linalg.norm(raw_-c,axis=1)<RE+.0045)&(raw_[:,1]<c[1]))[0];_,j=cKDTree(raw_[sel]).query(tgt);i=sel[j];Q=q[first[i]];T=np.array([[a for a in t if a!=vv][:2] for t,vv in zip(Q,i)]);T=np.column_stack([i,T]);n_=len(i);u=np.linspace(-1,1,n)
             fan=sx*(.10+.75*u);d0=nz(np.stack([fan,np.full(n_,-1.),np.full(n_,-.10 if upp else -.35)],1)+.10*r.normal(size=(n_,3)));d1=nz(np.stack([fan*1.15,np.full(n_,-.55),np.full(n_,1.05 if upp else -.75)],1)+.10*r.normal(size=(n_,3)));L=L0*(.72+.45*np.cos(u*1.2)+.18*r.random(n_));res.append((T,bow(d0,d1,L,8)))
-    T=np.vstack([a for a,_ in res]);P=np.vstack([p for _,p in res]);n=len(T);return keepset(S_.v,dict(T=T,B=np.tile([[1.,0,0]],(n,1))),P,np.full(n,3.0e-5),np.random.default_rng(5).random(n)*2-1)
+    T=np.vstack([a for a,_ in res]);P=np.vstack([p for _,p in res]);n=len(T);return keepset(S_.v,dict(T=T,B=np.tile([[1.,0,0]],(n,1))),P,np.full(n,6.4e-5),np.random.default_rng(5).random(n)*2-1)
 from face import _U as _U_,_L as _L_
 def nobrow(b):
     x,z=np.abs(b[:,0]),b[:,2];zc=np.interp(x,[.008,.016,.028,.040,.050,.056],[1.5925,1.5950,1.5985,1.6000,1.5965,1.5925]);return 1-np.exp(-((z-zc)/.0075)**4)*(x>.004)*(x<.062)*(b[:,1]<-.08)

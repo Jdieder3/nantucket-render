@@ -28,7 +28,7 @@ def lashes(S_,F):
     T=np.vstack([a for a,_ in res]);P=np.vstack([p for _,p in res]);n=len(T);return keepset(S_.v,dict(T=T,B=np.tile([[1.,0,0]],(n,1))),P,np.full(n,3.0e-5),np.random.default_rng(5).random(n)*2-1)
 from face import _U as _U_,_L as _L_
 def fuzz(S_,n=26000):
-    m=lambda b:((b[:,2]>1.44)&(b[:,1]<-.035)&(b[:,2]<1.66))*(1-np.exp(-(((np.abs(b[:,0])-.0329)/.020)**2+((b[:,2]-1.5737)/.0115)**2))*(b[:,1]<-.10))*(1-ss(.0290,.0250,np.abs(b[:,0]))*ss(1.4865,1.4885,b[:,2])*ss(1.5130,1.5110,b[:,2]))+.8*onear(b)
+    m=lambda b:((b[:,2]>1.44)&(b[:,1]<-.035)&(b[:,2]<1.66))*(1-np.exp(-(((np.abs(b[:,0])-.0329)/.020)**2+((b[:,2]-1.5737)/.0115)**2))*(b[:,1]<-.10))*(1-ss(.0340,.0310,np.abs(b[:,0]))*ss(1.4800,1.4830,b[:,2])*ss(1.5170,1.5140,b[:,2]))+.8*onear(b)
     R=S_.plant(m,n,61);x=R['b'][:,0];z=R['b'][:,2];r=rnd(n,4,62);d0=R['n']*.75+np.stack([np.sign(x)*.35,0*x+.1,-.55+0*x],1);d1=R['n']*.25+np.stack([np.sign(x)*.45,0*x+.2,-.9+0*x],1);return keepset(S_.v,R,bow(nz(d0+.5*(r[:,1:4]-.5)),nz(d1+.5*(r[:,1:4]-.5)),.0013+.0016*r[:,0],4),np.full(n,.9e-5),r[:,0])
 def arms(S_,rg,W,n=5200):
     f=np.isin(np.arange(W.shape[1]),[rg.names.index('farm.L'),rg.names.index('farm.R')]);u=np.isin(np.arange(W.shape[1]),[rg.names.index('uarm.L'),rg.names.index('uarm.R')]);wv=W[:,f].sum(1)+.22*W[:,u].sum(1);wt=wv[S_.t].mean(1);A=S_.A.copy();S_.A=A*wt*(np.abs(S_.b[S_.t].mean(1)[:,0])>.17)

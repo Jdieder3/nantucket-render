@@ -104,12 +104,27 @@ def filmmat(kind):
 # ---------------------------------------------------------------- things
 def link(o):bpy.context.scene.collection.objects.link(o);return o
 def mesh(name,v,f,mats=(),pts=None,uv=None,mi=None,nor=None,tri=None):
+    f=np.asarray(f)
+    if f.shape[1]==4:
+        bad=(f[:,0]==f[:,1])|(f[:,1]==f[:,2])|(f[:,2]==f[:,3])|(f[:,3]==f[:,0])|(f[:,0]==f[:,2])|(f[:,1]==f[:,3])
+        if bad.any():
+            T=[list(dict.fromkeys(a)) for a in f[bad].tolist()];T=[a for a in T if len(a)==3];tri=np.array(T+([] if tri is None else list(np.asarray(tri).tolist())),np.int32).reshape(-1,3);f=f[~bad]
+            if uv is not None:uv=np.asarray(uv).reshape(len(bad),4,2)[~bad].reshape(-1,2);assert not len(T),name
+            if mi is not None:mi=mi[~bad]
+    else:
+        ok=(f[:,0]!=f[:,1])&(f[:,1]!=f[:,2])&(f[:,0]!=f[:,2])
+        if not ok.all():
+            if uv is not None:uv=np.asarray(uv).reshape(len(ok),3,2)[ok].reshape(-1,2)
+            if mi is not None:mi=mi[ok]
+            f=f[ok]
     m=bpy.data.meshes.new(name);k=f.shape[1];nf=len(f);li=f.astype(np.int32).ravel();ls=np.arange(nf,dtype=np.int32)*k
     if tri is not None and len(tri):li=np.concatenate([li,tri.astype(np.int32).ravel()]);ls=np.concatenate([ls,nf*k+3*np.arange(len(tri),dtype=np.int32)])
     m.vertices.add(len(v));m.vertices.foreach_set('co',np.ascontiguousarray(v,np.float32).ravel());m.loops.add(len(li));m.loops.foreach_set('vertex_index',li);m.polygons.add(len(ls));m.polygons.foreach_set('loop_start',ls)
     if mi is not None:m.polygons.foreach_set('material_index',mi.astype(np.int32))
     for x in mats:m.materials.append(x)
-    m.update(calc_edges=True);m.shade_smooth()
+    m.update(calc_edges=True)
+    if m.validate(verbose=False,clean_customdata=False):say(name,'needed repair')
+    m.shade_smooth()
     for n,a in (pts or {}).items():
         a=np.ascontiguousarray(a,np.float32)
         if a.ndim==1:m.attributes.new(n,'FLOAT','POINT').data.foreach_set('value',a)
@@ -150,7 +165,7 @@ class Man:
         w,(cq,cc,tq)=c.wet(c.rg.solve({}),dict(ex={}));wm=Mat('wet');wm=wm.surf(wm.bsdf(Base_Color=wm.attr('col','Color'),Subsurface_Weight=.6,Subsurface_Radius=(1.,.35,.25),Subsurface_Scale=.0018,Roughness=.38,Coat_Weight=.35,Coat_Roughness=.12));s.wet=[(mesh('conj%d'%i,e[0],cq,[wm],dict(col=cc)),mesh('tear%d'%i,e[1],tq,[cm])) for i,e in enumerate(w)]
         s.teeth=mesh('teeth',z['tv'],z['tq'],[toothmat()],dict(col=z['tc'],rest=z['tv']))
         sh=np.load(DAT+'/shirt.npz');s.shirt=mesh('shirt',sh['b'],sh['Q'],[shirtmat()],dict(rest=sh['b']),tri=sh['T']);so=s.shirt.modifiers.new('t','SOLIDIFY');so.thickness=.0011;so.offset=0.;su=s.shirt.modifiers.new('s','SUBSURF');su.levels=su.render_levels=2
-        s.hm=None;s.mh=[hairmat('mullet',lin('7a4d1c'),lin('c08c3e'),lin('ecc97a'),.20,.42),hairmat('beard',lin('6b3a12'),lin('b0702a'),lin('d99c4c'),.24,.5),hairmat('tache',lin('6b3a12'),lin('b0702a'),lin('d99c4c'),.24,.5),hairmat('brow',lin('5a3512'),lin('99672a'),lin('c0904a'),.25,.5),hairmat('lash',lin('1d0f06'),lin('2d1a0c'),lin('4a2f18'),.2,.4),hairmat('fuzz',lin('c9a574'),lin('e0c79a'),lin('f3e4c4'),.3,.5),hairmat('arm',lin('8a5f2a'),lin('c49a58'),lin('e8cf98'),.25,.45)]
+        s.hm=None;s.mh=[hairmat('mullet',lin('7a4d1c'),lin('c08c3e'),lin('ecc97a'),.20,.42),hairmat('beard',lin('6b3a12'),lin('b0702a'),lin('d99c4c'),.24,.5),hairmat('tache',lin('6b3a12'),lin('b0702a'),lin('d99c4c'),.24,.5),hairmat('brow',lin('43270d'),lin('83541f'),lin('b98a48'),.25,.5),hairmat('lash',lin('1d0f06'),lin('2d1a0c'),lin('4a2f18'),.2,.4),hairmat('fuzz',lin('c9a574'),lin('e0c79a'),lin('f3e4c4'),.3,.5),hairmat('arm',lin('8a5f2a'),lin('c49a58'),lin('e8cf98'),.25,.45)]
     def pose(s,a,G,shirt,d=None,shut=1/120.):
         """a: pose, G: guides (M,W,T), shirt: cloth points. d: the same three a little later, for motion blur"""
         c=s.c

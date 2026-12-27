@@ -108,18 +108,18 @@ def eyeball(nr=54,ns=192,seed=3):
     for a in np.linspace(0,np.pi-.02,nr+26):r=ry+bump*np.clip(1-(a/(al*1.12))**2,0,1)**1.15;O.append((r*np.sin(a),-r*np.cos(a)))
     O=np.array(O);mo=len(O);vo=np.stack([O[:,0:1]*np.cos(ph),np.repeat(O[:,1:2],ns,1),O[:,0:1]*np.sin(ph)],-1).reshape(-1,3);qo=np.array([[i*ns+j,(i+1)*ns+j,(i+1)*ns+(j+1)%ns,i*ns+(j+1)%ns] for i in range(mo-1) for j in range(ns)],np.int32)
     return (v,q,C.reshape(-1,3)),(vo,qo)
-_XC=np.array([-.0190,-.0160,-.0095,.0095,.0150,.0190]);_RC=np.array([.0079,.0081,.0089,.0089,.0063,.0050])
+_XC=np.array([-.0190,-.0160,-.0095,.0095,.0128,.0142,.0190]);_RC=np.array([.0079,.0081,.0089,.0087,.0066,.0042,.0020])
 def rho(x,d=0.):
     """how far forward (from the axis through the ears) the wet part of the eye reaches at x (positive: towards the temple). beyond the ball it is the pink tissue in the corners"""
     a=np.sqrt(np.maximum(0,(RE+d)**2-x*x));b=np.interp(x,_XC,_RC)-4.*np.maximum(0,.0098-np.abs(x));k=.0005;h=np.clip(.5+.5*(a-b)/k,0,1);return b+(a-b)*h+k*h*(1-h)
 def conj(nx=90,nt=40):
     """the pink corners of the eye. seen from the front, x towards the temple"""
-    x=np.linspace(-.0184,.0184,nx);th=np.radians(np.linspace(-78,64,nt));r=rho(x,-.00022);r=np.where(np.abs(x)<.0092,r-.0004,r);v=np.stack([np.repeat(x[:,None],nt,1),-r[:,None]*np.cos(th)[None],r[:,None]*np.sin(th)[None]],-1)
+    x=np.linspace(-.0172,.0142,nx);th=np.radians(np.linspace(-78,64,nt));r=rho(x,-.00022);r=np.where(np.abs(x)<.0092,r-.0004,r);v=np.stack([np.repeat(x[:,None],nt,1),-r[:,None]*np.cos(th)[None],r[:,None]*np.sin(th)[None]],-1)
     car=np.exp(-((x[:,None]+.0148)/.0018)**2-((np.degrees(th)[None]+13)/11.)**2);v[:,:,1]-=.0011*car;v=v.reshape(-1,3);q=np.array([[i*nt+j,(i+1)*nt+j,(i+1)*nt+j+1,i*nt+j+1] for i in range(nx-1) for j in range(nt-1) if min(abs(x[i]),abs(x[i+1]))>.0087],np.int32)
-    n=ss(.0100,.0155,-x)[:,None];l=ss(.0125,.0158,x)[:,None];c=np.ones((nx,nt,1))*np.array([.72,.64,.59]);c=c*(1-n[...,None])+np.array([.62,.25,.20])*n[...,None];c=c*(1-l[...,None])+np.array([.64,.36,.31])*l[...,None];c=c*(1-.35*car[...,None])+np.array([.55,.17,.13])*.35*car[...,None];return v,q,c.reshape(-1,3)
+    n=ss(.0100,.0155,-x)[:,None];l=ss(.0112,.0134,x)[:,None];c=np.ones((nx,nt,1))*np.array([.72,.64,.59]);c=c*(1-n[...,None])+np.array([.62,.25,.20])*n[...,None];c=c*(1-l[...,None])+np.array([.64,.36,.31])*l[...,None];c=c*(1-.35*car[...,None])+np.array([.55,.17,.13])*.35*car[...,None];return v,q,c.reshape(-1,3)
 def tear(bl,gp,nx=60,nk=8):
     """the line of water along the lower lid"""
-    x=np.linspace(-.0148,.0140,nx);tl=lidline(x,_L);tu=lidline(x,_U);tm=tl+.16*(tu-tl);t=np.radians(tl+(tm-tl)*max(bl,0)-gp*.30*(1-max(bl,0))+.9);r=rho(x)+.00012;c=np.stack([x,-r*np.cos(t),r*np.sin(t)],1);a=np.linspace(0,2*np.pi,nk,endpoint=False);R=.00034*np.clip(np.minimum(x+.0150,.0142-x)/.002,.15,1);N=np.stack([0*x,-np.cos(t),np.sin(t)],1);B=np.stack([0*x,np.sin(t),np.cos(t)],1);v=c[:,None]+R[:,None,None]*(np.cos(a)[None,:,None]*N[:,None]*.8+np.sin(a)[None,:,None]*B[:,None]);q=np.array([[i*nk+j,(i+1)*nk+j,(i+1)*nk+(j+1)%nk,i*nk+(j+1)%nk] for i in range(nx-1) for j in range(nk)],np.int32);return v.reshape(-1,3),q
+    x=np.linspace(-.0148,.0126,nx);tl=lidline(x,_L);tu=lidline(x,_U);tm=tl+.16*(tu-tl);t=np.radians(tl+(tm-tl)*max(bl,0)-gp*.30*(1-max(bl,0))+.9);r=rho(x)+.00012;c=np.stack([x,-r*np.cos(t),r*np.sin(t)],1);a=np.linspace(0,2*np.pi,nk,endpoint=False);R=.00034*np.clip(np.minimum(x+.0150,.0128-x)/.002,.15,1);N=np.stack([0*x,-np.cos(t),np.sin(t)],1);B=np.stack([0*x,np.sin(t),np.cos(t)],1);v=c[:,None]+R[:,None,None]*(np.cos(a)[None,:,None]*N[:,None]*.8+np.sin(a)[None,:,None]*B[:,None]);q=np.array([[i*nk+j,(i+1)*nk+j,(i+1)*nk+(j+1)%nk,i*nk+(j+1)%nk] for i in range(nx-1) for j in range(nk)],np.int32);return v.reshape(-1,3),q
 def teeth(D):
     d=np.load(D+'/Jaw-Realistic_0.npz');v=d['v'].astype(float);n=d['n'].astype(int);l=d['l'];s=np.concatenate([[0],np.cumsum(n)[:-1]]);p=np.arange(len(v))
     def find(a):

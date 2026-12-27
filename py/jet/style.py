@@ -19,7 +19,7 @@ def mullet(S_,ng=950,m=20,seed=5):
     # a little wave in the long part
     k=np.arange(m)/(m-1);w=.0045*b[:,None]*ss(.15,.6,k)[None]*np.sin(k[None]*L[:,None]/.105*6.28+r[:,2:3]*2.2);G[:,:,0]+=w;G[:,:,1]+=w*.5*np.cos(r[:,3:4]*6)
     seg=np.linalg.norm(np.diff(G,axis=1),axis=2);stiff=np.zeros((ng,m));bend=np.zeros((ng,m))
-    st0=f*.030+s_*.032+b*.010;stiff=(st0[:,None]*np.exp(-k[None]*(f*1.6+s_*1.6+b*7.)[:,None]))+.5*sb[:,None]*.6;stiff[:,:2]=1;stiff[:,2]=np.maximum(stiff[:,2],.25);bend=(f*.16+s_*.16+b*.055+sb*.4)[:,None]*(1-.65*k[None])
+    st0=f*.034+s_*.045+b*.008;stiff=(st0[:,None]*np.exp(-k[None]*(f*1.6+s_*1.6+b*7.)[:,None]))+.5*sb[:,None]*.6;stiff[:,:2]=1;stiff[:,2]=np.maximum(stiff[:,2],.25);bend=(f*.085+s_*.10+b*.017+sb*.3)[:,None]*(1-.70*k[None])
     return dict(R=R,G=G,L=L,stiff=stiff,bend=bend,seg=seg,lay=lay[:,None]*np.minimum(1,k[None]*3),kind=np.stack([f,s_,b,sb],1),BL=BL)
 def whiskers(S_,ng=520,m=12,seed=9):
     """the beard: short on the cheek, a good four inches off the chin, wiry"""
@@ -28,7 +28,7 @@ def whiskers(S_,ng=520,m=12,seed=9):
     lay=.004+.010*r[:,1]
     def field(p,s,R_):return np.stack([sx*(.30-.42*s)*(1-chin)-x*4.*s*jaw,-.42*(1-s)-.12*chin+0*x,-1.05-.6*s+0*x],1)
     G=comb(R,L,m,field,lay,BL[:3],R['n']*(.9+.5*soul)[:,None]+np.stack([0*x,-.15-.2*soul,-.55+.1*soul],1),lambda s,R_:.26+.12*s-.06*soul);k=np.arange(m)/(m-1);seg=np.linalg.norm(np.diff(G,axis=1),axis=2)
-    stiff=np.repeat((.11*np.exp(-k*1.1))[None],ng,0);stiff[:,:2]=1;stiff[:,2]=.6;bend=np.repeat((.34*(1-.5*k))[None],ng,0);return dict(R=R,G=G,L=L,stiff=stiff,bend=bend,seg=seg,lay=lay[:,None]*np.minimum(1,k[None]*3),kind=np.stack([chin,jaw,under,0*x],1),BL=BL)
+    stiff=np.repeat((.085*np.exp(-k*1.3))[None],ng,0);stiff[:,:2]=1;stiff[:,2]=.6;bend=np.repeat((.20*(1-.5*k))[None],ng,0);return dict(R=R,G=G,L=L,stiff=stiff,bend=bend,seg=seg,lay=lay[:,None]*np.minimum(1,k[None]*3),kind=np.stack([chin,jaw,under,0*x],1),BL=BL)
 def lipbrush(S_,ng=150,m=8,seed=15):
     R=S_.plant(tache,ng,seed);x=R['b'][:,0];z=R['b'][:,2];sx=np.sign(x+1e-9);ax=np.abs(x);r=rnd(ng,3,seed+1);L=.0100+.0150*ss(.005,.028,ax)+.003*r[:,0];field=lambda p,s,R_:np.stack([sx*(.55+.35*ss(.004,.02,ax))*(1-.3*s),-.22*(1-s)+.30*s*ss(.015,.03,ax),-.80-.45*s+0*x],1)
     G=comb(R,L,m,field,.002+.004*r[:,1],balls()[1:2],R['n']*.9+np.stack([sx*.35,0*x,-.35+0*x],1),lambda s,R_:.34);k=np.arange(m)/(m-1);seg=np.linalg.norm(np.diff(G,axis=1),axis=2);stiff=np.repeat((.5*np.exp(-k*.6))[None],ng,0);stiff[:,:2]=1;return dict(R=R,G=G,L=L,stiff=stiff,bend=np.full((ng,m),.4),seg=seg,lay=np.zeros((ng,m)),kind=np.zeros((ng,4)),BL=balls())
@@ -44,7 +44,7 @@ def growfrom(S_,g,mask,n,m2,seed,clump,tight,amp,freq,lenv,fly=.05):
 def fill(h,G,Hm,root=None):
     n=len(h['p']);o=np.zeros((n,h['m2'],3),np.float32);g=C(G);rt=C(h['p'] if root is None else root);Hm=C(Hm)
     _H.fill(n,h['m2'],_f(o),G.shape[1],_f(g),_i(h['gi']),_f(h['gw']),_f(rt),_f(Hm),_i(h['ci']),_f(h['cl']),_f(h['amp']),_f(h['fr']),_f(h['lf']),_f(h['rnd']),cf(0),cf(0));return o
-def simstep(g,P,O,H0,H1,B0,B1,nsub=14,grav=9.8,drag=2.2,fric=.35,wind=(0,0,0),gust=0.,t=0.,dt=1/30.):
-    n,m=P.shape[:2];w=C(wind);_H.step(n,m,_f(P),_f(O),_f(g['_G']),_f(H0),_f(H1),_f(g['_s']),_f(g['_b']),_f(g['_l']),_f(g['_y']),len(B0),_f(B0),_f(B1),nsub,cf(grav),cf(drag),cf(fric),_f(w),cf(gust),cf(t),cf(dt))
+def simstep(g,P,O,H0,H1,B0,B1,nsub=20,grav=9.8,drag=1.6,fric=.35,wind=(0,0,0),gust=0.,t=0.,dt=1/30.,c0=14.,c1=2.6):
+    n,m=P.shape[:2];w=C(wind);_H.step(n,m,_f(P),_f(O),_f(g['_G']),_f(H0),_f(H1),_f(g['_s']),_f(g['_b']),_f(g['_l']),_f(g['_y']),len(B0),_f(B0),_f(B1),nsub,cf(grav),cf(drag),cf(fric),_f(w),cf(gust),cf(t),cf(dt),cf(c0),cf(c1))
 def ready(g):
     n,m=g['G'].shape[:2];g['_G']=C(g['G']);g['_s']=C(g['stiff']);g['_b']=C(g['bend']);g['_l']=C(np.hstack([g['seg'],g['seg'][:,-1:]]));g['_y']=C(g['lay']);return g

@@ -463,3 +463,12 @@ Fra:1 Mem:250.83M (Peak 250.83M) | Time:00:00.00 | Mem:188.52M, Peak:188.52M | S
 Fra:1 Mem:250.83M (Peak 250.83M) | Time:00:00.00 | Mem:188.52M, Peak:188.52M | Scene, ViewLayer | Sample 0/48
 Fra:1 Mem:250.83M (Peak 250.83M) | Time:00:01.09 | Remaining:00:51.59 | Mem:188.52M, Peak:188.52M | Scene, ViewLayer | Sample 1/48
 Fra:1 Mem:250.83M (Peak 250.83M) | Time:00:34.31 | Remaining:00:17.15 | Mem:188.52M, Peak:188.52M | Scene, ViewLayer | Sample 32/48
+Fra:1 Mem:278.96M (Peak 321.15M) | Time:00:52.84 | Mem:188.52M, Peak:188.52M | Scene, ViewLayer | Sample 48/48
+Fra:1 Mem:278.96M (Peak 321.15M) | Time:00:52.84 | Mem:188.52M, Peak:188.52M | Scene, ViewLayer | Finished
+Saved: '/home/runner/work/_temp/out/b0303.exr'
+Time: 00:52.89 (Saving: 00:00.04)
+
+[750 s] b0303 rendered in 53 s 0.27 MB
+
+Blender quit
+exit 0 after 751 s

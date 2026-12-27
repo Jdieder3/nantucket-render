@@ -936,3 +936,6 @@ Fra:1 Mem:1962.50M (Peak 2222.07M) | Time:00:13.10 | Remaining:04:09.56 | Mem:14
 Fra:1 Mem:1962.50M (Peak 2222.07M) | Time:00:13.10 | Remaining:04:09.56 | Mem:1447.65M, Peak:1579.27M | Scene, ViewLayer | Updating Device | Writing constant memory
 Fra:1 Mem:1962.50M (Peak 2222.07M) | Time:00:13.10 | Remaining:04:09.56 | Mem:1447.65M, Peak:1579.27M | Scene, ViewLayer | Sample 1/40
 Fra:1 Mem:1962.50M (Peak 2222.07M) | Time:00:38.25 | Remaining:03:40.86 | Mem:1447.65M, Peak:1579.27M | Scene, ViewLayer | Sample 5/40
+Fra:1 Mem:1962.50M (Peak 2222.07M) | Time:01:03.21 | Remaining:03:14.63 | Mem:1447.65M, Peak:1579.27M | Scene, ViewLayer | Sample 9/40
+Fra:1 Mem:1962.50M (Peak 2222.07M) | Time:01:28.19 | Remaining:02:49.23 | Mem:1447.65M, Peak:1579.27M | Scene, ViewLayer | Sample 13/40
+Fra:1 Mem:1962.50M (Peak 2222.07M) | Time:01:53.32 | Remaining:02:24.24 | Mem:1447.65M, Peak:1579.27M | Scene, ViewLayer | Sample 17/40

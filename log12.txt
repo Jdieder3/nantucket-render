@@ -1223,3 +1223,13 @@ Fra:1 Mem:2084.36M (Peak 2221.98M) | Time:11:43.44 | Remaining:01:39.34 | Mem:15
 Fra:1 Mem:2084.36M (Peak 2221.98M) | Time:12:02.90 | Remaining:01:19.43 | Mem:1578.98M, Peak:1588.65M | Scene, ViewLayer | Sample 36/40
 Fra:1 Mem:2084.36M (Peak 2221.98M) | Time:12:22.42 | Remaining:00:59.54 | Mem:1578.98M, Peak:1588.65M | Scene, ViewLayer | Sample 37/40
 Fra:1 Mem:2084.36M (Peak 2221.98M) | Time:12:42.00 | Remaining:00:39.68 | Mem:1578.98M, Peak:1588.65M | Scene, ViewLayer | Sample 38/40
+Fra:1 Mem:2084.36M (Peak 2221.98M) | Time:13:01.68 | Remaining:00:19.83 | Mem:1578.98M, Peak:1588.65M | Scene, ViewLayer | Sample 39/40
+Fra:1 Mem:2147.64M (Peak 2242.57M) | Time:13:34.17 | Mem:1578.98M, Peak:1588.65M | Scene, ViewLayer | Sample 40/40
+Fra:1 Mem:2147.64M (Peak 2242.57M) | Time:13:34.17 | Mem:1578.98M, Peak:1588.65M | Scene, ViewLayer | Finished
+Saved: '/home/runner/work/_temp/out/f0253.exr'
+Time: 13:34.30 (Saving: 00:00.11)
+
+[4677 s] f0253 rendered in 814 s 1.15 MB
+
+Blender quit
+exit 0 after 4678 s

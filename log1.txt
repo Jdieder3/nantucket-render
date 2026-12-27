@@ -1216,3 +1216,12 @@ Fra:1 Mem:2084.36M (Peak 2221.98M) | Time:07:12.53 | Remaining:01:46.97 | Mem:15
 Fra:1 Mem:2084.36M (Peak 2221.98M) | Time:07:39.40 | Remaining:01:20.25 | Mem:1567.07M, Peak:1576.74M | Scene, ViewLayer | Sample 34/40
 Fra:1 Mem:2084.36M (Peak 2221.98M) | Time:08:06.49 | Remaining:00:53.54 | Mem:1567.07M, Peak:1576.74M | Scene, ViewLayer | Sample 36/40
 Fra:1 Mem:2084.36M (Peak 2221.98M) | Time:08:32.76 | Remaining:00:26.74 | Mem:1567.07M, Peak:1576.74M | Scene, ViewLayer | Sample 38/40
+Fra:1 Mem:2147.64M (Peak 2242.57M) | Time:09:08.22 | Mem:1567.07M, Peak:1576.74M | Scene, ViewLayer | Sample 40/40
+Fra:1 Mem:2147.64M (Peak 2242.57M) | Time:09:08.22 | Mem:1567.07M, Peak:1576.74M | Scene, ViewLayer | Finished
+Saved: '/home/runner/work/_temp/out/f0311.exr'
+Time: 09:08.31 (Saving: 00:00.07)
+
+[3583 s] f0311 rendered in 548 s 1.48 MB
+
+Blender quit
+exit 0 after 3583 s

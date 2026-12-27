@@ -1,3 +1,3 @@
-1 $BL --python py/look.py -- name=close cam=close w=720 h=1280 spp=48
-2 $BL --python py/look.py -- name=closeB cam=close w=720 h=1280 spp=48 mb=7 gb=5 tb=6 light=B
-3 $BL --python py/look.py -- name=film cam=film w=720 h=1280 spp=48
+1 for k in 1 2 3; do $BL --python py/look.py -- name=close cam=close w=720 h=1280 spp=48 bump=1.8 sss=.0036 && break; done
+2 for k in 1 2 3; do $BL --python py/look.py -- name=closeB cam=close w=720 h=1280 spp=48 mb=7 gb=5 tb=6 bump=1.8 sss=.0036 && break; done
+3 for k in 1 2 3; do $BL --python py/look.py -- name=film cam=film w=720 h=1280 spp=32 bump=1.8 sss=.0036 mb=8 gb=6 tb=6 && break; done

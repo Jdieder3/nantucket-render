@@ -1,0 +1,13 @@
+Blender 4.5.11 LTS (hash 4db51e9d1e1e built 2026-06-23 01:31:15)
+Traceback (most recent call last):
+  File "/home/runner/work/nantucket-render/nantucket-render/py/look.py", line 1, in <module>
+    import sys,os;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from jet import *;from common import clean
+                                                                                ^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/nantucket-render/nantucket-render/py/jet.py", line 168
+    move(s.wet[i][0],o['c%d'%i],V['c%d'%i]);move(s.wet[i][1],o['w%d'%i],V['w%d'%i])
+IndentationError: unexpected indent
+
+Error: script failed, file: 'py/look.py', exiting.
+
+Blender quit
+exit 3 after 0 s

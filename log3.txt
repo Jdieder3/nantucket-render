@@ -1,0 +1,16 @@
+[0 s] actor read
+[1 s] posed
+Blender 4.5.11 LTS (hash 4db51e9d1e1e built 2026-06-23 01:31:15)
+Writing: /tmp/blender.crash.txt
+/home/runner/work/_temp/todo.sh: line 1:  3486 Segmentation fault      (core dumped) $BL --python py/look.py -- name=film cam=film w=720 h=1280 spp=32 bump=1.8 sss=.0036 mb=8 gb=6 tb=6
+[0 s] actor read
+[1 s] posed
+Blender 4.5.11 LTS (hash 4db51e9d1e1e built 2026-06-23 01:31:15)
+Writing: /tmp/blender.crash.txt
+/home/runner/work/_temp/todo.sh: line 1:  3524 Segmentation fault      (core dumped) $BL --python py/look.py -- name=film cam=film w=720 h=1280 spp=32 bump=1.8 sss=.0036 mb=8 gb=6 tb=6
+[0 s] actor read
+[1 s] posed
+Blender 4.5.11 LTS (hash 4db51e9d1e1e built 2026-06-23 01:31:15)
+Writing: /tmp/blender.crash.txt
+/home/runner/work/_temp/todo.sh: line 1:  3559 Segmentation fault      (core dumped) $BL --python py/look.py -- name=film cam=film w=720 h=1280 spp=32 bump=1.8 sss=.0036 mb=8 gb=6 tb=6
+exit 139 after 22 s

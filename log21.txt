@@ -1384,3 +1384,12 @@ Fra:1 Mem:2084.36M (Peak 2221.98M) | Time:11:37.38 | Remaining:01:16.66 | Mem:15
 Fra:1 Mem:2084.36M (Peak 2221.98M) | Time:11:56.15 | Remaining:00:57.46 | Mem:1566.99M, Peak:1576.66M | Scene, ViewLayer | Sample 37/40
 Fra:1 Mem:2084.36M (Peak 2221.98M) | Time:12:15.21 | Remaining:00:38.30 | Mem:1566.99M, Peak:1576.66M | Scene, ViewLayer | Sample 38/40
 Fra:1 Mem:2084.36M (Peak 2221.98M) | Time:12:34.57 | Remaining:00:19.15 | Mem:1566.99M, Peak:1576.66M | Scene, ViewLayer | Sample 39/40
+Fra:1 Mem:2147.64M (Peak 2242.57M) | Time:13:14.71 | Mem:1566.99M, Peak:1576.66M | Scene, ViewLayer | Sample 40/40
+Fra:1 Mem:2147.64M (Peak 2242.57M) | Time:13:14.71 | Mem:1566.99M, Peak:1576.66M | Scene, ViewLayer | Finished
+Saved: '/home/runner/work/_temp/out/f0291.exr'
+Time: 13:14.85 (Saving: 00:00.12)
+
+[4917 s] f0291 rendered in 795 s 1.17 MB
+
+Blender quit
+exit 0 after 4919 s

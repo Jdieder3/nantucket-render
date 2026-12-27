@@ -1174,3 +1174,13 @@ Fra:1 Mem:1977.83M (Peak 2222.07M) | Time:02:45.33 | Remaining:02:24.24 | Mem:14
 Fra:1 Mem:1977.83M (Peak 2222.07M) | Time:03:15.86 | Remaining:01:53.97 | Mem:1469.07M, Peak:1585.35M | Scene, ViewLayer | Sample 25/40
 Fra:1 Mem:1977.83M (Peak 2222.07M) | Time:03:45.80 | Remaining:01:23.40 | Mem:1469.07M, Peak:1585.35M | Scene, ViewLayer | Sample 29/40
 Fra:1 Mem:1977.83M (Peak 2222.07M) | Time:04:08.14 | Remaining:01:00.56 | Mem:1469.07M, Peak:1585.35M | Scene, ViewLayer | Sample 32/40
+Fra:1 Mem:1977.83M (Peak 2222.07M) | Time:04:36.93 | Remaining:00:30.11 | Mem:1469.07M, Peak:1585.35M | Scene, ViewLayer | Sample 36/40
+Fra:1 Mem:1996.23M (Peak 2222.07M) | Time:05:08.98 | Mem:1469.07M, Peak:1585.35M | Scene, ViewLayer | Sample 40/40
+Fra:1 Mem:1996.23M (Peak 2222.07M) | Time:05:08.98 | Mem:1469.07M, Peak:1585.35M | Scene, ViewLayer | Finished
+Saved: '/home/runner/work/_temp/out/f0300.exr'
+Time: 05:09.04 (Saving: 00:00.04)
+
+[1431 s] f0300 rendered in 309 s 0.67 MB
+
+Blender quit
+exit 0 after 1434 s

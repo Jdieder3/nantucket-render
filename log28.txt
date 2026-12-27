@@ -1338,3 +1338,14 @@ Fra:1 Mem:2084.36M (Peak 2221.98M) | Time:10:02.65 | Remaining:01:45.07 | Mem:15
 Fra:1 Mem:2084.36M (Peak 2221.98M) | Time:10:20.07 | Remaining:01:27.54 | Mem:1570.95M, Peak:1580.63M | Scene, ViewLayer | Sample 35/40
 Fra:1 Mem:2084.36M (Peak 2221.98M) | Time:10:37.39 | Remaining:01:10.01 | Mem:1570.95M, Peak:1580.63M | Scene, ViewLayer | Sample 36/40
 Fra:1 Mem:2084.36M (Peak 2221.98M) | Time:10:54.60 | Remaining:00:52.48 | Mem:1570.95M, Peak:1580.63M | Scene, ViewLayer | Sample 37/40
+Fra:1 Mem:2084.36M (Peak 2221.98M) | Time:11:11.95 | Remaining:00:34.98 | Mem:1570.95M, Peak:1580.63M | Scene, ViewLayer | Sample 38/40
+Fra:1 Mem:2084.36M (Peak 2221.98M) | Time:11:29.24 | Remaining:00:17.48 | Mem:1570.95M, Peak:1580.63M | Scene, ViewLayer | Sample 39/40
+Fra:1 Mem:2147.64M (Peak 2242.57M) | Time:12:06.99 | Mem:1570.95M, Peak:1580.63M | Scene, ViewLayer | Sample 40/40
+Fra:1 Mem:2147.64M (Peak 2242.57M) | Time:12:06.99 | Mem:1570.95M, Peak:1580.63M | Scene, ViewLayer | Finished
+Saved: '/home/runner/work/_temp/out/f0284.exr'
+Time: 12:07.11 (Saving: 00:00.10)
+
+[4525 s] f0284 rendered in 727 s 1.04 MB
+
+Blender quit
+exit 0 after 4526 s

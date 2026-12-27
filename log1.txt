@@ -1,0 +1,6 @@
+{'FINISHED'}
+['pelvis', 'spine1', 'spine2', 'chest', 'neck1', 'neck2', 'head', 'clav.L', 'uarm.L', 'farm.L', 'hand.L', 'clav.R', 'uarm.R', 'farm.R', 'hand.R', 'thigh.L', 'shin.L', 'foot.L', 'thigh.R', 'shin.R', 'foot.R'] (42342, 21) no weight: 0
+Blender 4.5.11 LTS (hash 4db51e9d1e1e built 2026-06-23 01:31:15)
+
+Blender quit
+exit 0 after 3 s

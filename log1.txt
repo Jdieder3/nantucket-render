@@ -1,0 +1,58 @@
+[1 s] actor read
+[3 s] bike needed repair
+Blender 4.5.11 LTS (hash 4db51e9d1e1e built 2026-06-23 01:31:15)
+Error: Array length mismatch (expected 6767688, got 6767760)
+Traceback (most recent call last):
+  File "/home/runner/work/nantucket-render/nantucket-render/py/shot.py", line 20, in <module>
+    for n in('bike','gloves','legs'):filmgeo(n)
+                                     ^^^^^^^^^^
+  File "/home/runner/work/nantucket-render/nantucket-render/py/jet.py", line 158, in filmgeo
+    return mesh(name,d['v'],t,mats,dict(col=d['c'].astype(np.float32)/127),uv=uv,mi=mi,nor=d['n'].astype(np.float32)/127)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/nantucket-render/nantucket-render/py/jet.py", line 133, in mesh
+    if uv is not None:m.uv_layers.new(name='uv').uv.foreach_set('vector',np.ascontiguousarray(uv,np.float32).ravel())
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: internal error setting the array
+
+Error: script failed, file: 'py/shot.py', exiting.
+
+Blender quit
+[1 s] actor read
+[3 s] bike needed repair
+Blender 4.5.11 LTS (hash 4db51e9d1e1e built 2026-06-23 01:31:15)
+Error: Array length mismatch (expected 6767688, got 6767760)
+Traceback (most recent call last):
+  File "/home/runner/work/nantucket-render/nantucket-render/py/shot.py", line 20, in <module>
+    for n in('bike','gloves','legs'):filmgeo(n)
+                                     ^^^^^^^^^^
+  File "/home/runner/work/nantucket-render/nantucket-render/py/jet.py", line 158, in filmgeo
+    return mesh(name,d['v'],t,mats,dict(col=d['c'].astype(np.float32)/127),uv=uv,mi=mi,nor=d['n'].astype(np.float32)/127)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/nantucket-render/nantucket-render/py/jet.py", line 133, in mesh
+    if uv is not None:m.uv_layers.new(name='uv').uv.foreach_set('vector',np.ascontiguousarray(uv,np.float32).ravel())
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: internal error setting the array
+
+Error: script failed, file: 'py/shot.py', exiting.
+
+Blender quit
+[1 s] actor read
+[3 s] bike needed repair
+Blender 4.5.11 LTS (hash 4db51e9d1e1e built 2026-06-23 01:31:15)
+Error: Array length mismatch (expected 6767688, got 6767760)
+Traceback (most recent call last):
+  File "/home/runner/work/nantucket-render/nantucket-render/py/shot.py", line 20, in <module>
+    for n in('bike','gloves','legs'):filmgeo(n)
+                                     ^^^^^^^^^^
+  File "/home/runner/work/nantucket-render/nantucket-render/py/jet.py", line 158, in filmgeo
+    return mesh(name,d['v'],t,mats,dict(col=d['c'].astype(np.float32)/127),uv=uv,mi=mi,nor=d['n'].astype(np.float32)/127)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/nantucket-render/nantucket-render/py/jet.py", line 133, in mesh
+    if uv is not None:m.uv_layers.new(name='uv').uv.foreach_set('vector',np.ascontiguousarray(uv,np.float32).ravel())
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: internal error setting the array
+
+Error: script failed, file: 'py/shot.py', exiting.
+
+Blender quit
+exit 3 after 11 s

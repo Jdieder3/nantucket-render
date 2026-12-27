@@ -1351,3 +1351,6 @@ Saved: '/home/runner/work/_temp/out/f0295.exr'
 Time: 05:40.63 (Saving: 00:00.04)
 
 [1630 s] f0295 rendered in 341 s 0.58 MB
+
+Blender quit
+exit 0 after 1634 s

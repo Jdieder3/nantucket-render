@@ -9,10 +9,10 @@ def bow(d0,d1,L,m,curl=None,r=None):
     if curl is not None:k=np.arange(m)/(m-1);p+=(curl*k**1.3)[None,:,None]*np.sin(k[None,:,None]*5+r[:,None,:3]*6.28)
     return p
 def keepset(v,R,P,rad,tone):F=frame(v,R['T']);return dict(T=R['T'].astype(np.int32),B=R['B'].astype(np.float32),off=np.einsum('nmk,njk->nmj',P,F).astype(np.float32),rad=rad.astype(np.float32),tone=tone.astype(np.float32))
-def brows(S_,n=1500):
+def brows(S_,n=1150):
     def mask(b):
         x,y,z=np.abs(b[:,0]),b[:,1],b[:,2];zc=np.interp(x,[.008,.016,.028,.040,.050,.056],[1.5925,1.5950,1.5985,1.6000,1.5965,1.5925]);w=np.interp(x,[.007,.012,.030,.045,.057],[.0040,.0062,.0052,.0036,.0014]);return np.clip(1-np.abs(z-zc)/w,0,1)**.6*(y<-.09)*(x>.0085)*(x<.057)
-    R=S_.plant(mask,n,41);x=np.abs(R['b'][:,0]);sx=np.sign(R['b'][:,0]);r=rnd(n,4,42);u=ss(.008,.050,x);up=(1.25-1.7*u);z0=R['b'][:,2];d0=np.stack([sx*(.35+.8*u),-.35+.0*x,up],1)+R['n']*.55;d1=np.stack([sx*(1.0+.0*u),.25*u,.45-1.05*u],1)+R['n']*.10;L=(.0085+.0045*np.sin(np.pi*np.clip(u,0,1))+.003*r[:,0]);return keepset(S_.v,R,bow(nz(d0+.35*(r[:,1:4]-.5)),nz(d1+.35*(r[:,1:4]-.5)),L,7),np.full(n,3.8e-5),r[:,0]*2-1)
+    R=S_.plant(mask,n,41);x=np.abs(R['b'][:,0]);sx=np.sign(R['b'][:,0]);r=rnd(n,4,42);u=ss(.008,.050,x);up=(1.25-1.7*u);z0=R['b'][:,2];d0=np.stack([sx*(.35+.8*u),-.35+.0*x,up],1)+R['n']*.55;d1=np.stack([sx*(1.0+.0*u),.25*u,.45-1.05*u],1)+R['n']*.10;L=(.0085+.0045*np.sin(np.pi*np.clip(u,0,1))+.003*r[:,0]);return keepset(S_.v,R,bow(nz(d0+.75*(r[:,1:4]-.5)),nz(d1+.70*(r[:,1:4]-.5)),L,7),np.full(n,4.8e-5),r[:,0]*2-1)
 def lashes(S_,F):
     """found on the edge of the lid, fanned out"""
     from scipy.spatial import cKDTree
@@ -21,19 +21,19 @@ def lashes(S_,F):
     raw_=F.v;res=[]
     for k,sx in(('L',1),('R',-1)):
         c=EYE*np.array([sx,1,1]);r=np.random.default_rng(50+sx)
-        for upp,n,L0 in((1,150,.0098),(0,80,.0056)):
+        for upp,n,L0 in((1,210,.0080),(0,110,.0040)):
             xs=(np.linspace(-.0118,.0128,n)+r.normal(0,.0001,n))*EK;th=np.radians(lidline(xs,_U_) + 1.5 if upp else lidline(xs,_L_)-1.5);rr=RE+.0011;f=np.sqrt(np.maximum(1e-8,rr**2-xs**2))
             tgt=c+np.stack([xs*sx,-f*np.cos(th),f*np.sin(th)],1);sel=np.nonzero((np.linalg.norm(raw_-c,axis=1)<RE+.0045)&(raw_[:,1]<c[1]))[0];_,j=cKDTree(raw_[sel]).query(tgt);i=sel[j];Q=q[first[i]];T=np.array([[a for a in t if a!=vv][:2] for t,vv in zip(Q,i)]);T=np.column_stack([i,T]);n_=len(i);u=np.linspace(-1,1,n)
             fan=sx*(.10+.75*u);d0=nz(np.stack([fan,np.full(n_,-1.),np.full(n_,-.10 if upp else -.35)],1)+.10*r.normal(size=(n_,3)));d1=nz(np.stack([fan*1.15,np.full(n_,-.55),np.full(n_,1.05 if upp else -.75)],1)+.10*r.normal(size=(n_,3)));L=L0*(.72+.45*np.cos(u*1.2)+.18*r.random(n_));res.append((T,bow(d0,d1,L,8)))
-    T=np.vstack([a for a,_ in res]);P=np.vstack([p for _,p in res]);n=len(T);return keepset(S_.v,dict(T=T,B=np.tile([[1.,0,0]],(n,1))),P,np.full(n,4.2e-5),np.zeros(n))
+    T=np.vstack([a for a,_ in res]);P=np.vstack([p for _,p in res]);n=len(T);return keepset(S_.v,dict(T=T,B=np.tile([[1.,0,0]],(n,1))),P,np.full(n,3.0e-5),np.random.default_rng(5).random(n)*2-1)
 from face import _U as _U_,_L as _L_
 def fuzz(S_,n=26000):
     m=lambda b:((b[:,2]>1.44)&(b[:,1]<-.035)&(b[:,2]<1.66))*(1-np.exp(-(((np.abs(b[:,0])-.0329)/.020)**2+((b[:,2]-1.5737)/.0115)**2))*(b[:,1]<-.10))*(1-ss(.0290,.0250,np.abs(b[:,0]))*ss(1.4865,1.4885,b[:,2])*ss(1.5130,1.5110,b[:,2]))+.8*onear(b)
     R=S_.plant(m,n,61);x=R['b'][:,0];z=R['b'][:,2];r=rnd(n,4,62);d0=R['n']*.75+np.stack([np.sign(x)*.35,0*x+.1,-.55+0*x],1);d1=R['n']*.25+np.stack([np.sign(x)*.45,0*x+.2,-.9+0*x],1);return keepset(S_.v,R,bow(nz(d0+.5*(r[:,1:4]-.5)),nz(d1+.5*(r[:,1:4]-.5)),.0013+.0016*r[:,0],4),np.full(n,.9e-5),r[:,0])
-def arms(S_,rg,W,n=9000):
+def arms(S_,rg,W,n=5200):
     f=np.isin(np.arange(W.shape[1]),[rg.names.index('farm.L'),rg.names.index('farm.R')]);u=np.isin(np.arange(W.shape[1]),[rg.names.index('uarm.L'),rg.names.index('uarm.R')]);wv=W[:,f].sum(1)+.22*W[:,u].sum(1);wt=wv[S_.t].mean(1);A=S_.A.copy();S_.A=A*wt*(np.abs(S_.b[S_.t].mean(1)[:,0])>.17)
-    R=S_.plant(lambda b:np.ones(len(b)),n,71);S_.A=A;r=rnd(n,4,72);sx=np.sign(R['b'][:,0]);ax=nz(np.stack([sx*.39,np.full(n,-.27),np.full(n,-.915)],1));out_=np.stack([sx*.4,np.full(n,.45),0*sx],1);d0=R['n']*.62+ax*.8+out_*.25;d1=R['n']*.22+ax*.9+out_*.55;return keepset(S_.v,R,bow(nz(d0+.6*(r[:,1:4]-.5)),nz(d1+.6*(r[:,1:4]-.5)),.009+.012*r[:,0],7,.0012,r),np.full(n,2.6e-5),r[:,0]*2-1)
-def chest(S_,n=1500):
+    R=S_.plant(lambda b:np.ones(len(b)),n,71);S_.A=A;r=rnd(n,4,72);sx=np.sign(R['b'][:,0]);ax=nz(np.stack([sx*.39,np.full(n,-.27),np.full(n,-.915)],1));out_=np.stack([sx*.4,np.full(n,.45),0*sx],1);d0=R['n']*.62+ax*.8+out_*.25;d1=R['n']*.22+ax*.9+out_*.55;return keepset(S_.v,R,bow(nz(d0+.6*(r[:,1:4]-.5)),nz(d1+.6*(r[:,1:4]-.5)),.006+.009*r[:,0],7,.0012,r),np.full(n,2.1e-5),r[:,0]*2-1)
+def chest(S_,n=1100):
     m=lambda b:np.exp(-((b[:,0]/.050)**2+((b[:,2]-1.300)/.050)**2))*(b[:,1]<-.03);R=S_.plant(m,n,81);r=rnd(n,4,82);x=R['b'][:,0];d0=R['n']*.8+np.stack([-x*6,0*x,-.6+0*x],1);d1=R['n']*.4+np.stack([-x*10,0*x,-.8+.4*(r[:,1])],1);return keepset(S_.v,R,bow(nz(d0+.9*(r[:,1:4]-.5)),nz(d1+1.1*(r[:,1:4]-.5)),.014+.014*r[:,0],9,.0040,r),np.full(n,3.0e-5),r[:,0]*2-1)
 def stand(v,s):
     """where those hairs are on a moved skin"""

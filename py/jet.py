@@ -147,6 +147,7 @@ class Man:
         s.mats=[skinmat(0),skinmat(1),skinmat(2),mouthmat()];s.body=mesh('body',z['b3'],z['q3'],s.mats,dict(rest=z['b3'],col=s.col,grease=z['gr3'].astype(np.float32)/255*1.25),uv=z['uv3'].reshape(-1,2),mi=z['mi3'])
         bm,cm=eyemats();s.eye=[];
         for sd in 'LR':s.eye.append((mesh('ball'+sd,z['ei'],z['eq'],[bm],dict(col=z['ec'])),mesh('cornea'+sd,z['eo'],z['eoq'],[cm])))
+        w,(cq,cc,tq)=c.wet(c.rg.solve({}),dict(ex={}));wm=Mat('wet');wm=wm.surf(wm.bsdf(Base_Color=wm.attr('col','Color'),Subsurface_Weight=.6,Subsurface_Radius=(1.,.35,.25),Subsurface_Scale=.0018,Roughness=.25,Coat_Weight=1.,Coat_Roughness=.03));s.wet=[(mesh('conj%d'%i,e[0],cq,[wm],dict(col=cc)),mesh('tear%d'%i,e[1],tq,[cm])) for i,e in enumerate(w)]
         s.teeth=mesh('teeth',z['tv'],z['tq'],[toothmat()],dict(col=z['tc'],rest=z['tv']))
         sh=np.load(DAT+'/shirt.npz');s.shirt=mesh('shirt',sh['b'],sh['Q'],[shirtmat()],dict(rest=sh['b']),tri=sh['T']);so=s.shirt.modifiers.new('t','SOLIDIFY');so.thickness=.0011;so.offset=0.;su=s.shirt.modifiers.new('s','SUBSURF');su.levels=su.render_levels=2
         s.hm=None;s.mh=[hairmat('mullet',lin('7a4d1c'),lin('c08c3e'),lin('ecc97a'),.20,.42),hairmat('beard',lin('6b3a12'),lin('b0702a'),lin('d99c4c'),.24,.5),hairmat('tache',lin('6b3a12'),lin('b0702a'),lin('d99c4c'),.24,.5),hairmat('brow',lin('5a3512'),lin('99672a'),lin('c0904a'),.25,.5),hairmat('lash',lin('1d0f06'),lin('2d1a0c'),lin('4a2f18'),.2,.4),hairmat('fuzz',lin('c9a574'),lin('e0c79a'),lin('f3e4c4'),.3,.5),hairmat('arm',lin('8a5f2a'),lin('c49a58'),lin('e8cf98'),.25,.45)]
@@ -157,12 +158,14 @@ class Man:
             T,M=c.bones(a);v1=c.skin1(a,M);o=dict(body=c.skin3(a,M),teeth=c.teeth(T,a),shirt=np.asarray(sh,np.float32),hm=c.grow('hm',G[0],T,v1),hw=c.grow('hw',G[1],T,v1),ht=c.grow('ht',G[2],T,v1))
             for n in s.short:o[n]=c.short(n,v1)
             for i,(R,t) in enumerate(c.eyes(T,a['gaze'])):o['i%d'%i]=(c.z['ei']@R.T+t).astype(np.float32);o['o%d'%i]=(c.z['eo']@R.T+t).astype(np.float32)
+            for i,e in enumerate(c.wet(T,a)[0]):o['c%d'%i],o['w%d'%i]=e
             return o,T
         s.short=[n for n in('br','la','fz','ar','ch')]
         if d is None:o,T=places(a,G,shirt);V=dict.fromkeys(o)
         else:o,T=places(a,G,shirt);p,_=places(*d[0]);q,_=places(*d[1]);V={k:(q[k]-p[k])/(2*shut) for k in o}
         s.T=T;move(s.body,o['body'],V['body']);move(s.teeth,o['teeth'],V['teeth']);move(s.shirt,o['shirt'],V['shirt'])
         for i in(0,1):move(s.eye[i][0],o['i%d'%i],V['i%d'%i]);move(s.eye[i][1],o['o%d'%i],V['o%d'%i])
+            move(s.wet[i][0],o['c%d'%i],V['c%d'%i]);move(s.wet[i][1],o['w%d'%i],V['w%d'%i])
         if s.hm is None:
             H=c.h;r=lambda h,b:b*(1+.16*h['tone'].clip(-2,2));s.hm={'hm':strands('mullet',o['hm'],r(H['hm'],arg('rm',4.6e-5)),s.mh[0],H['hm']['tone'],H['hm']['lt']),'hw':strands('beard',o['hw'],r(H['hw'],arg('rw',5.4e-5)),s.mh[1],H['hw']['tone'],H['hw']['lt']),'ht':strands('tache',o['ht'],r(H['ht'],5.6e-5),s.mh[2],H['ht']['tone'],H['ht']['lt'])}
             for n,mt in(('br',3),('la',4),('fz',5),('ar',6),('ch',6)):q=c.sh[n];s.hm[n]=strands(n,o[n],q['rad']*arg('r'+n,1.),s.mh[mt],q['tone'],tip=.15)
@@ -181,6 +184,9 @@ def camera(pos,at,fovy,fst,focus,roll=0.):
     c=bpy.data.cameras.new('cam');c.sensor_fit='VERTICAL';c.sensor_height=36.;c.sensor_width=36.*9/16;c.clip_start=.02;c.clip_end=2000;o=link(bpy.data.objects.new('cam',c));bpy.context.scene.camera=o;aim(o,pos,at,fovy,fst,focus,roll);return o
 def aim(o,pos,at,fovy,fst,focus,roll=0.):
     c=o.data;c.angle_y=math.radians(fovy);o.location=pos;o.rotation_euler=((Vector(at)-Vector(pos)).to_track_quat('-Z','Y')@Matrix.Rotation(math.radians(roll),3,'Z').to_quaternion()).to_euler();c.dof.use_dof=fst>0;c.dof.aperture_fstop=max(fst,.1);c.dof.focus_distance=focus;c.dof.aperture_blades=0
+def framing(o,face,yaw,pitch,dist,fovy,sx,sy,fst,focus=0.,roll=0.):
+    """stand dist away from his face, yaw to his left, and put it at sx,sy of the picture"""
+    y,p=math.radians(yaw),math.radians(pitch);d=np.array([math.sin(y)*math.cos(p),-math.cos(y)*math.cos(p),math.sin(p)]);pos=face+d*dist;f=-d;r=np.cross(f,(0,0,1.));r/=np.linalg.norm(r);u=np.cross(r,f);H=2*dist*math.tan(math.radians(fovy)/2);at=face-r*(sx-.5)*H*9/16-u*(.5-sy)*H;aim(o,pos,at,fovy,fst,dist-focus,roll);return pos,at,r,u,f
 def night():
     w=bpy.data.worlds.new('night');bpy.context.scene.world=w;w.use_nodes=True;t=w.node_tree;t.nodes.clear();N=lambda k,**p:(lambda o:([setattr(o,a,b) for a,b in p.items()],o)[1])(t.nodes.new('ShaderNode'+k));o=N('OutputWorld');b=N('Background');c=N('TexCoord');x=N('SeparateXYZ');r=N('ValToRGB');t.links.new(c.outputs['Generated'],x.inputs[0]);m=N('Math',operation='MULTIPLY_ADD');m.inputs[1].default_value=.5;m.inputs[2].default_value=.5;t.links.new(x.outputs[2],m.inputs[0]);t.links.new(m.outputs[0],r.inputs[0]);e=r.color_ramp.elements
     for _ in range(3):e.new(.5)

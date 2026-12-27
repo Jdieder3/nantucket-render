@@ -27,6 +27,14 @@ class Cast:
         for sx in(1,-1):
             R=eul(gaze[1],gaze[0]-sx*verge,0);c=bighead((EYE*np.array([sx,1,1]))[None])[0];o.append((H[:3,:3]@R*1.13,(H@np.append(c,1))[:3]))
         return o
+    def wet(s,T,a):
+        """the parts of the eyes that go with the head: pink corners and the line of water"""
+        H=T['head'];o=[];cv,cq,cc=conj()
+        for k,sx in(('L',1),('R',-1)):
+            t,tq=tear(a['ex'].get('blink'+k,a['ex'].get('blink',0.)),a['ex'].get('gazep',0.));e=[]
+            for p in(cv,t):q=bighead((EYE*np.array([sx,1,1]))[None])[0]+p*np.array([sx,1,1])*1.13;e.append((q@H[:3,:3].T+H[:3,3]).astype(np.float32))
+            o.append(e)
+        return o,(cq,cc,tq)
     def teeth(s,T,a):
         p=s.z['tv'].astype(float);j=a['ex'].get('jaw',0.);q=p+(s.F1.hinge(p,j)-p)*s.z['tl'][:,None];q=bighead(q);H=T['head'];return (q@H[:3,:3].T+H[:3,3]).astype(np.float32)
     def grow(s,n,G,T,v1):

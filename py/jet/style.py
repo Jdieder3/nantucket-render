@@ -5,14 +5,14 @@ def mullet(S_,ng=950,m=20,seed=5):
     """business in front: a fringe that falls to the brows, feathered back over the ears. party behind: down past the shoulders"""
     R=S_.plant(scalp,ng,seed);BL=balls();ph,ps=sph(R['b']);sx=np.sign(R['b'][:,0]+1e-9);r=rnd(ng,4,seed+1);x=R['b'][:,0]
     y=R['b'][:,1];topf=ss(.036,.004,y)*ss(34,50,ps);front=np.maximum(ss(60,40,ph)*ss(14,24,ps),topf);side=ss(44,60,ph)*(1-ss(110,124,ph))*(1-ss(48,60,ps));back=np.clip(ss(98,118,ph),0,1)*(1-topf)
-    f=front*(1-back);s_=side*(1-f)*(1-back);b=np.clip(1-f-s_,0,1);sb=ss(58,63,ph)*ss(77,72,ph)*ss(16,6,ps)                          # the sideburn runs into the beard
+    f=front*(1-back);s_=side*(1-f)*(1-back);b=np.clip(1-f-s_,0,1);J=rnd(ng,3,seed+7)*.44;pick=np.argmax(np.stack([f,s_,b],1)+J,1);f,s_,b=(np.where(pick==k,1.,0.) for k in range(3));sb=ss(58,63,ph)*ss(77,72,ph)*ss(16,6,ps)                          # the sideburn runs into the beard
     far=ss(-.105,-.020,y)                                               # how far behind the hairline a fringe hair starts
-    L=f*(.074+.062*far+.014*r[:,0])+s_*(.080+.030*ss(8,40,ps)+.015*r[:,0])+b*(.265+.060*ss(-40,45,ps)+.045*r[:,0]);L=L*(1-sb)+.034*sb
+    L=f*(.074+.062*far+.014*r[:,0])+s_*(.050+.016*ss(8,40,ps)+.014*r[:,0])+b*((.112+.175*ss(94,130,ph))*(1-ss(56,74,ps))+.205*ss(56,74,ps)+.045*r[:,0]);L=L*(1-sb)+.034*sb
     lay=np.array(f*(.007+.012*r[:,1]+.006*far)+s_*(.005+.010*r[:,1])+b*(.004+.015*r[:,1]))*(1-sb*.8);part=.012
     side_=np.where(x>part,1.,-1.);dp=np.clip(np.abs(x-part)/.06,0,1)
     def field(p,s,R_):
-        F=np.stack([side_*(.16+.30*dp-.25*s*dp),-.80*(1-.55*dp*(1-far))+.55*s+.25*dp*s,.02-1.75*s*(1-.35*far)],1);SD=np.stack([sx*(.22-.35*s),.60-.10*s+0*x,-.55-.75*s+0*x],1);BK=np.stack([sx*(.16*(1-s))-1.2*x*s,.42*np.clip(1-2.8*s,0,1)+.02+0*x,-.62-1.0*s+0*x],1);BR=np.stack([sx*.02,-.10+0*x,-1+0*x],1)
-        d=F*f[:,None]+SD*s_[:,None]+BK*b[:,None];return d*(1-sb[:,None])+BR*sb[:,None]
+        F=np.stack([side_*(.16+.30*dp-.25*s*dp),-.80*(1-.55*dp*(1-far))+.55*s+.25*dp*s,.02-1.75*s*(1-.35*far)],1);SD=np.stack([sx*(.24-.30*s),1.05-.15*s+0*x,-.42-.62*s+0*x],1);BK=np.stack([sx*(.16*(1-s))-1.2*x*s,.42*np.clip(1-2.8*s,0,1)+.02+0*x,-.62-1.0*s+0*x],1);BR=np.stack([sx*.02,-.10+0*x,-1+0*x],1)
+        fw=(1-ss(100,128,ph))*(1-ss(66,80,ps));BK=BK*(1-fw[:,None])+np.stack([sx*(.10-.16*s),1.0-.35*s+0*x,-.30-.80*s+0*x],1)*fw[:,None];d=F*f[:,None]+SD*s_[:,None]+BK*b[:,None];return d*(1-sb[:,None])+BR*sb[:,None]
     st=R['n']*((f*.85+s_*.55+b*.50)*(1-sb)+.18)[:,None]+np.stack([side_*.20*f,-.55*f+.35*s_+.20*b,.10*f-.10*s_-.20*b-.55*sb],1)
     turn=lambda s,R_:(.20+.24*s)*(f*.95+s_*1.0+b*1.0)+.5*sb
     G=comb(R,L,m,field,lay,BL,st,turn)
@@ -24,10 +24,10 @@ def mullet(S_,ng=950,m=20,seed=5):
 def whiskers(S_,ng=520,m=12,seed=9):
     """the beard: short on the cheek, a good four inches off the chin, wiry"""
     R=S_.plant(lambda b:beard(b),ng,seed);BL=[q for q in balls()];x,y,z=(R['b'][:,k] for k in range(3));ax=np.abs(x);sx=np.sign(x+1e-9);r=rnd(ng,4,seed+1)
-    chin=np.exp(-(ax/.034)**2)*ss(1.500,1.480,z);jaw=ss(1.515,1.480,z);L=.024+.026*jaw+.036*chin+.014*r[:,0];L*=ss(1.565,1.535,z)*.55+.45;under=ss(1.462,1.446,z);L=L*(1-.25*under)
+    chin=np.exp(-(ax/.034)**2)*ss(1.500,1.480,z);jaw=ss(1.515,1.480,z);L=.024+.026*jaw+.036*chin+.014*r[:,0];L*=ss(1.565,1.535,z)*.55+.45;under=ss(1.462,1.446,z);L=L*(1-.25*under);soul=np.exp(-((z-1.4830)/.0085)**2)*ss(.031,.024,ax)*(y<-.12);L=L*(1-soul)+soul*(.013+.007*r[:,2])
     lay=.004+.010*r[:,1]
     def field(p,s,R_):return np.stack([sx*(.30-.42*s)*(1-chin)-x*4.*s*jaw,-.42*(1-s)-.12*chin+0*x,-1.05-.6*s+0*x],1)
-    G=comb(R,L,m,field,lay,BL[:3],R['n']*.9+np.stack([0*x,-.15+0*x,-.55+0*x],1),lambda s,R_:.26+.12*s);k=np.arange(m)/(m-1);seg=np.linalg.norm(np.diff(G,axis=1),axis=2)
+    G=comb(R,L,m,field,lay,BL[:3],R['n']*(.9+.5*soul)[:,None]+np.stack([0*x,-.15-.2*soul,-.55+.1*soul],1),lambda s,R_:.26+.12*s-.06*soul);k=np.arange(m)/(m-1);seg=np.linalg.norm(np.diff(G,axis=1),axis=2)
     stiff=np.repeat((.11*np.exp(-k*1.1))[None],ng,0);stiff[:,:2]=1;stiff[:,2]=.6;bend=np.repeat((.34*(1-.5*k))[None],ng,0);return dict(R=R,G=G,L=L,stiff=stiff,bend=bend,seg=seg,lay=lay[:,None]*np.minimum(1,k[None]*3),kind=np.stack([chin,jaw,under,0*x],1),BL=BL)
 def lipbrush(S_,ng=150,m=8,seed=15):
     R=S_.plant(tache,ng,seed);x=R['b'][:,0];z=R['b'][:,2];sx=np.sign(x+1e-9);ax=np.abs(x);r=rnd(ng,3,seed+1);L=.015+.012*ss(.004,.026,ax)+.004*r[:,0];field=lambda p,s,R_:np.stack([sx*(.55+.35*ss(.004,.02,ax))*(1-.3*s),-.22*(1-s)+.30*s*ss(.015,.03,ax),-.80-.45*s+0*x],1)

@@ -13,12 +13,12 @@ def scalp(b):
 def beard(b):
     """0..1 how thick it grows there"""
     x,y,z=np.abs(b[:,0]),b[:,1],b[:,2]
-    top=np.interp(x,[0,.026,.034,.044,.056,.064,.071,.080],[1.4895,1.4895,1.512,1.519,1.530,1.545,1.565,1.575])       # the line across the cheek
+    top=np.interp(x,[0,.026,.034,.044,.056,.064,.071,.080],[1.4915,1.4915,1.512,1.519,1.530,1.545,1.565,1.575])       # the line across the cheek
     w=ss(.004,-.004,z-top)*(1-ss(-.052,-.040,y))
     bot=np.interp(-y,[.04,.06,.09,.11,.13],[1.470,1.452,1.432,1.430,1.432]);w*=ss(-.006,.004,z-bot)
     lip=ss(1.4870,1.4885,z)*ss(1.5125,1.5110,z)*ss(.0290,.0265,x)*(y<-.125);w*=1-lip
-    w*=1-.75*np.exp(-((x-.0165)/.006)**2-((z-1.4850)/.0055)**2)*(y<-.13)                                                 # the bare spots either side under the lip
-    return np.clip(w,0,1)*(z<1.60)*(y>-.17)*(z>1.42)*(~onear(b))
+    w=w*(1-.45*np.exp(-((x-.0170)/.005)**2-((z-1.4850)/.0050)**2)*(y<-.13))*(1+1.9*np.exp(-((z-1.4815)/.0085)**2)*ss(.030,.022,x)*(y<-.12))                                                 # the bare spots either side under the lip
+    return np.clip(w,0,3)*(z<1.60)*(y>-.17)*(z>1.42)*(~onear(b))
 def tache(b):
     x,y,z=np.abs(b[:,0]),b[:,1],b[:,2];return ss(1.5095,1.5110,z)*ss(1.5225,1.5200,z+.20*np.clip(x-.018,0,.02))*ss(.0375,.0320,x)*(y<-.130)*(1-.55*np.exp(-(x/.0030)**2))
 def inside_mouth(b,n):

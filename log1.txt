@@ -1308,3 +1308,14 @@ Fra:1 Mem:1978.79M (Peak 2222.07M) | Time:02:15.43 | Remaining:02:54.62 | Mem:14
 Fra:1 Mem:1978.79M (Peak 2222.07M) | Time:02:45.06 | Remaining:02:23.58 | Mem:1456.17M, Peak:1571.49M | Scene, ViewLayer | Sample 21/40
 Fra:1 Mem:1978.79M (Peak 2222.07M) | Time:03:14.61 | Remaining:01:52.94 | Mem:1456.17M, Peak:1571.49M | Scene, ViewLayer | Sample 25/40
 Fra:1 Mem:1978.79M (Peak 2222.07M) | Time:03:44.50 | Remaining:01:22.74 | Mem:1456.17M, Peak:1571.49M | Scene, ViewLayer | Sample 29/40
+Fra:1 Mem:1978.79M (Peak 2222.07M) | Time:04:07.18 | Remaining:01:00.20 | Mem:1456.17M, Peak:1571.49M | Scene, ViewLayer | Sample 32/40
+Fra:1 Mem:1978.79M (Peak 2222.07M) | Time:04:36.77 | Remaining:00:30.04 | Mem:1456.17M, Peak:1571.49M | Scene, ViewLayer | Sample 36/40
+Fra:1 Mem:1997.59M (Peak 2222.07M) | Time:05:12.06 | Mem:1456.17M, Peak:1571.49M | Scene, ViewLayer | Sample 40/40
+Fra:1 Mem:1997.59M (Peak 2222.07M) | Time:05:12.06 | Mem:1456.17M, Peak:1571.49M | Scene, ViewLayer | Finished
+Saved: '/home/runner/work/_temp/out/f0311.exr'
+Time: 05:12.12 (Saving: 00:00.04)
+
+[1455 s] f0311 rendered in 312 s 0.78 MB
+
+Blender quit
+exit 0 after 1456 s

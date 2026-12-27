@@ -122,15 +122,14 @@ def mesh(name,v,f,mats=(),pts=None,uv=None,mi=None,nor=None,tri=None):
     m.vertices.add(len(v));m.vertices.foreach_set('co',np.ascontiguousarray(v,np.float32).ravel());m.loops.add(len(li));m.loops.foreach_set('vertex_index',li);m.polygons.add(len(ls));m.polygons.foreach_set('loop_start',ls)
     if mi is not None:m.polygons.foreach_set('material_index',mi.astype(np.int32))
     for x in mats:m.materials.append(x)
-    m.update(calc_edges=True)
-    if m.validate(verbose=False,clean_customdata=False):say(name,'needed repair')
-    m.shade_smooth()
+    m.update(calc_edges=True);m.shade_smooth()
     for n,a in (pts or {}).items():
         a=np.ascontiguousarray(a,np.float32)
         if a.ndim==1:m.attributes.new(n,'FLOAT','POINT').data.foreach_set('value',a)
         elif n=='col':q=m.attributes.new(n,'FLOAT_COLOR','POINT');q.data.foreach_set('color',np.hstack([a,np.ones((len(a),1),np.float32)]).ravel())
         else:m.attributes.new(n,'FLOAT_VECTOR','POINT').data.foreach_set('vector',a.ravel())
     if uv is not None:m.uv_layers.new(name='uv').uv.foreach_set('vector',np.ascontiguousarray(uv,np.float32).ravel())
+    if m.validate(verbose=False,clean_customdata=False):say(name,'needed repair')
     if nor is not None:m.normals_split_custom_set_from_vertices(nor.tolist())
     return link(bpy.data.objects.new(name,m))
 def move(o,v,vel=None):

@@ -672,3 +672,6 @@ Fra:1 Mem:2084.36M (Peak 2221.98M) | Time:01:57.24 | Remaining:03:51.70 | Mem:15
 Fra:1 Mem:2084.36M (Peak 2221.98M) | Time:02:31.40 | Remaining:03:17.15 | Mem:1572.97M, Peak:1582.64M | Scene, ViewLayer | Sample 17/40
 Fra:1 Mem:2084.36M (Peak 2221.98M) | Time:03:05.56 | Remaining:02:42.74 | Mem:1572.97M, Peak:1582.64M | Scene, ViewLayer | Sample 21/40
 Fra:1 Mem:2084.36M (Peak 2221.98M) | Time:03:39.61 | Remaining:02:08.35 | Mem:1572.97M, Peak:1582.64M | Scene, ViewLayer | Sample 25/40
+Fra:1 Mem:2084.36M (Peak 2221.98M) | Time:04:13.71 | Remaining:01:34.07 | Mem:1572.97M, Peak:1582.64M | Scene, ViewLayer | Sample 29/40
+Fra:1 Mem:2084.36M (Peak 2221.98M) | Time:04:39.45 | Remaining:01:08.44 | Mem:1572.97M, Peak:1582.64M | Scene, ViewLayer | Sample 32/40
+Fra:1 Mem:2084.36M (Peak 2221.98M) | Time:05:12.29 | Remaining:00:34.06 | Mem:1572.97M, Peak:1582.64M | Scene, ViewLayer | Sample 36/40

@@ -1343,3 +1343,11 @@ Fra:1 Mem:1977.48M (Peak 2222.07M) | Time:02:26.55 | Remaining:03:08.54 | Mem:14
 Fra:1 Mem:1977.48M (Peak 2222.07M) | Time:02:59.28 | Remaining:02:35.69 | Mem:1458.88M, Peak:1575.52M | Scene, ViewLayer | Sample 21/40
 Fra:1 Mem:1977.48M (Peak 2222.07M) | Time:03:31.84 | Remaining:02:02.78 | Mem:1458.88M, Peak:1575.52M | Scene, ViewLayer | Sample 25/40
 Fra:1 Mem:1977.48M (Peak 2222.07M) | Time:04:04.33 | Remaining:01:29.94 | Mem:1458.88M, Peak:1575.52M | Scene, ViewLayer | Sample 29/40
+Fra:1 Mem:1977.48M (Peak 2222.07M) | Time:04:29.05 | Remaining:01:05.46 | Mem:1458.88M, Peak:1575.52M | Scene, ViewLayer | Sample 32/40
+Fra:1 Mem:1977.48M (Peak 2222.07M) | Time:05:01.59 | Remaining:00:32.71 | Mem:1458.88M, Peak:1575.52M | Scene, ViewLayer | Sample 36/40
+Fra:1 Mem:1995.72M (Peak 2222.07M) | Time:05:40.56 | Mem:1458.88M, Peak:1575.52M | Scene, ViewLayer | Sample 40/40
+Fra:1 Mem:1995.72M (Peak 2222.07M) | Time:05:40.56 | Mem:1458.88M, Peak:1575.52M | Scene, ViewLayer | Finished
+Saved: '/home/runner/work/_temp/out/f0295.exr'
+Time: 05:40.63 (Saving: 00:00.04)
+
+[1630 s] f0295 rendered in 341 s 0.58 MB

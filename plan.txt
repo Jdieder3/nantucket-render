@@ -1,1 +1,6 @@
-1 $BL --python py/probe.py
+1 $BL --python py/dump.py -- GEO-body_male_realistic GEO-body_male_realistic.eye.L GEO-body_male_realistic.eye.R GEO-head_animation_realistic GEO-head_animation_realistic.sclera.L GEO-head_animation_realistic.sclera.R GEO-head_animation_realistic.iris.L GEO-head_animation_realistic.iris.R "Jaw - Realistic" "Hand  - Realistic" "Eye - Realistic"
+2 $BL --python py/clay.py -- GEO-body_male_realistic 1.32
+3 $BL --python py/clay.py -- GEO-head_animation_realistic
+4 $BL --python py/clay.py -- GEO-head_sculpting_realistic
+5 $BL --python py/clay.py -- "Jaw - Realistic"
+6 $BL --python py/clay.py -- "Hand  - Realistic"

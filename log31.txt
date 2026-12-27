@@ -817,3 +817,10 @@ Fra:1 Mem:2084.36M (Peak 2221.98M) | Time:03:16.34 | Remaining:02:51.84 | Mem:15
 Fra:1 Mem:2084.36M (Peak 2221.98M) | Time:03:52.45 | Remaining:02:15.63 | Mem:1570.90M, Peak:1580.58M | Scene, ViewLayer | Sample 25/40
 Fra:1 Mem:2084.36M (Peak 2221.98M) | Time:04:28.77 | Remaining:01:39.51 | Mem:1570.90M, Peak:1580.58M | Scene, ViewLayer | Sample 29/40
 Fra:1 Mem:2084.36M (Peak 2221.98M) | Time:04:56.71 | Remaining:01:12.57 | Mem:1570.90M, Peak:1580.58M | Scene, ViewLayer | Sample 32/40
+Fra:1 Mem:2084.36M (Peak 2221.98M) | Time:05:31.83 | Remaining:00:36.15 | Mem:1570.90M, Peak:1580.58M | Scene, ViewLayer | Sample 36/40
+Fra:1 Mem:2147.64M (Peak 2242.56M) | Time:06:25.01 | Mem:1570.90M, Peak:1580.58M | Scene, ViewLayer | Sample 40/40
+Fra:1 Mem:2147.64M (Peak 2242.56M) | Time:06:25.01 | Mem:1570.90M, Peak:1580.58M | Scene, ViewLayer | Finished
+Saved: '/home/runner/work/_temp/out/f0141.exr'
+Time: 06:25.11 (Saving: 00:00.08)
+
+[2111 s] f0141 rendered in 385 s 0.81 MB

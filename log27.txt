@@ -1305,3 +1305,12 @@ Fra:1 Mem:1975.09M (Peak 2222.07M) | Time:03:05.18 | Remaining:01:47.33 | Mem:14
 Fra:1 Mem:1975.09M (Peak 2222.07M) | Time:03:34.05 | Remaining:01:18.81 | Mem:1460.39M, Peak:1579.41M | Scene, ViewLayer | Sample 29/40
 Fra:1 Mem:1975.09M (Peak 2222.07M) | Time:03:55.85 | Remaining:00:57.39 | Mem:1460.39M, Peak:1579.41M | Scene, ViewLayer | Sample 32/40
 Fra:1 Mem:1975.09M (Peak 2222.07M) | Time:04:24.58 | Remaining:00:28.70 | Mem:1460.39M, Peak:1579.41M | Scene, ViewLayer | Sample 36/40
+Fra:1 Mem:1992.34M (Peak 2222.07M) | Time:04:58.42 | Mem:1460.39M, Peak:1579.41M | Scene, ViewLayer | Sample 40/40
+Fra:1 Mem:1992.34M (Peak 2222.07M) | Time:04:58.42 | Mem:1460.39M, Peak:1579.41M | Scene, ViewLayer | Finished
+Saved: '/home/runner/work/_temp/out/f0285.exr'
+Time: 04:58.47 (Saving: 00:00.03)
+
+[1498 s] f0285 rendered in 298 s 0.57 MB
+
+Blender quit
+exit 0 after 1499 s

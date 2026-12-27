@@ -28,8 +28,8 @@ def mullet(S_,ng=1050,m=22,seed=5):
     f=front*(1-back);s_=side*(1-f)*(1-back);b=np.clip(1-f-s_,0,1);J=rnd(ng,3,seed+7)*.30;pick=np.argmax(np.stack([f,s_,b],1)+J,1);f,s_,b=(np.where(pick==k,1.,0.) for k in range(3));sb=ss(58,63,ph)*ss(77,72,ph)*ss(16,6,ps)
     far=ss(-.105,.010,y)                                                # 0 at the hairline over the forehead, 1 on the crown
     tm=ss(.034,.064,np.abs(x))*ss(-.105,-.050,y);sw=.30               # the temples; and the whole swoop leans to his left
-    L=f*(.128-.040*far-.026*tm+.014*r[:,0])+s_*(.046+.014*ss(8,40,ps)+.010*r[:,0])+b*((.112+.175*ss(94,130,ph))*(1-ss(56,74,ps))+.205*ss(56,74,ps)+.045*r[:,0]);L=(L*(1-sb)+.030*sb)*K
-    lay=(f*((.030-.014*far+.009*r[:,1])*(1-.6*tm))+s_*(.004+.006*r[:,1])+b*(.006+.016*r[:,1]))*(1-sb*.8)*K
+    L=f*(.126-.040*far-.026*tm+.020*r[:,0])+s_*(.046+.014*ss(8,40,ps)+.010*r[:,0])+b*((.112+.175*ss(94,130,ph))*(1-ss(56,74,ps))+.205*ss(56,74,ps)+.045*r[:,0]);L=(L*(1-sb)+.030*sb)*K
+    lay=(f*((.029-.014*far+.011*r[:,1])*(1-.6*tm))+s_*(.004+.006*r[:,1])+b*(.006+.016*r[:,1]))*(1-sb*.8)*K
     def field(p,s,R_):
         up=1-ss(.04,.36,s);bk=ss(.02,.38,s);dn=ss(.42,1.,s)
         F=np.stack([sw*(.35+.65*bk)-x*3.0*(1-bk),-.55*(1-far)*(1-ss(.0,.22,s))+1.15*bk+0*x,.80*up+.10-.62*dn+0*x],1);FT=np.stack([sx*(.10-.25*s),.95+.2*s+0*x,.35*(1-s*2.2)+0*x],1);F=F*(1-tm[:,None])+FT*tm[:,None]

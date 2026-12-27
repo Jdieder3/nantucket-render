@@ -1,7 +1,6 @@
-1 for k in 1 2 3 4; do $BL --python py/hero.py -- pose=h2 bump=.45 sss=.0060 coat=.05 rm=5.6e-5 rw=6.2e-5 thr=.008 w=540 h=960 spp=64 name=t0 && break; done
-2 for k in 1 2 3 4; do $BL --python py/hero.py -- pose=h2 bump=.45 sss=.0060 coat=.05 rm=5.6e-5 rw=6.2e-5 thr=.008 spp=160 strip=0 strips=6 name=h0 && break; done
-3 for k in 1 2 3 4; do $BL --python py/hero.py -- pose=h2 bump=.45 sss=.0060 coat=.05 rm=5.6e-5 rw=6.2e-5 thr=.008 spp=160 strip=1 strips=6 name=h1 && break; done
-4 for k in 1 2 3 4; do $BL --python py/hero.py -- pose=h2 bump=.45 sss=.0060 coat=.05 rm=5.6e-5 rw=6.2e-5 thr=.008 spp=160 strip=2 strips=6 name=h2 && break; done
-5 for k in 1 2 3 4; do $BL --python py/hero.py -- pose=h2 bump=.45 sss=.0060 coat=.05 rm=5.6e-5 rw=6.2e-5 thr=.008 spp=160 strip=3 strips=6 name=h3 && break; done
-6 for k in 1 2 3 4; do $BL --python py/hero.py -- pose=h2 bump=.45 sss=.0060 coat=.05 rm=5.6e-5 rw=6.2e-5 thr=.008 spp=160 strip=4 strips=6 name=h4 && break; done
-7 for k in 1 2 3 4; do $BL --python py/hero.py -- pose=h2 bump=.45 sss=.0060 coat=.05 rm=5.6e-5 rw=6.2e-5 thr=.008 spp=160 strip=5 strips=6 name=h5 && break; done
+1 for k in 1 2 3 4; do $BL --python py/hero.py -- pose=h2 bump=.45 sss=.0060 coat=.03 rough=.56 rm=5.6e-5 rw=6.2e-5 thr=.007 spp=176 strip=0 strips=6 name=h0 && break; done
+2 for k in 1 2 3 4; do $BL --python py/hero.py -- pose=h2 bump=.45 sss=.0060 coat=.03 rough=.56 rm=5.6e-5 rw=6.2e-5 thr=.007 spp=176 strip=1 strips=6 name=h1 && break; done
+3 for k in 1 2 3 4; do $BL --python py/hero.py -- pose=h2 bump=.45 sss=.0060 coat=.03 rough=.56 rm=5.6e-5 rw=6.2e-5 thr=.007 spp=176 strip=2 strips=6 name=h2 && break; done
+4 for k in 1 2 3 4; do $BL --python py/hero.py -- pose=h2 bump=.45 sss=.0060 coat=.03 rough=.56 rm=5.6e-5 rw=6.2e-5 thr=.007 spp=176 strip=3 strips=6 name=h3 && break; done
+5 for k in 1 2 3 4; do $BL --python py/hero.py -- pose=h2 bump=.45 sss=.0060 coat=.03 rough=.56 rm=5.6e-5 rw=6.2e-5 thr=.007 spp=176 strip=4 strips=6 name=h4 && break; done
+6 for k in 1 2 3 4; do $BL --python py/hero.py -- pose=h2 bump=.45 sss=.0060 coat=.03 rough=.56 rm=5.6e-5 rw=6.2e-5 thr=.007 spp=176 strip=5 strips=6 name=h5 && break; done

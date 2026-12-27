@@ -1179,3 +1179,14 @@ Fra:1 Mem:1976.28M (Peak 2222.07M) | Time:02:14.36 | Remaining:02:52.75 | Mem:14
 Fra:1 Mem:1976.28M (Peak 2222.07M) | Time:02:44.25 | Remaining:02:22.56 | Mem:1461.53M, Peak:1579.37M | Scene, ViewLayer | Sample 21/40
 Fra:1 Mem:1976.28M (Peak 2222.07M) | Time:03:14.17 | Remaining:01:52.49 | Mem:1461.53M, Peak:1579.37M | Scene, ViewLayer | Sample 25/40
 Fra:1 Mem:1976.28M (Peak 2222.07M) | Time:03:44.93 | Remaining:01:22.78 | Mem:1461.53M, Peak:1579.37M | Scene, ViewLayer | Sample 29/40
+Fra:1 Mem:1976.28M (Peak 2222.07M) | Time:04:08.16 | Remaining:01:00.37 | Mem:1461.53M, Peak:1579.37M | Scene, ViewLayer | Sample 32/40
+Fra:1 Mem:1976.28M (Peak 2222.07M) | Time:04:38.89 | Remaining:00:30.24 | Mem:1461.53M, Peak:1579.37M | Scene, ViewLayer | Sample 36/40
+Fra:1 Mem:1994.02M (Peak 2222.07M) | Time:05:14.75 | Mem:1461.53M, Peak:1579.37M | Scene, ViewLayer | Sample 40/40
+Fra:1 Mem:1994.02M (Peak 2222.07M) | Time:05:14.75 | Mem:1461.53M, Peak:1579.37M | Scene, ViewLayer | Finished
+Saved: '/home/runner/work/_temp/out/f0290.exr'
+Time: 05:14.81 (Saving: 00:00.03)
+
+[1460 s] f0290 rendered in 315 s 0.56 MB
+
+Blender quit
+exit 0 after 1461 s

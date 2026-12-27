@@ -1,0 +1,35 @@
+name: blender
+on:
+  push:
+    branches: [blender]
+    paths: [go.txt]
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      jobs: ${{ steps.p.outputs.jobs }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "plan.txt", sparse-checkout-cone-mode: false }
+      - id: p
+        run: echo "jobs=$(awk 'NF{print $1}' plan.txt | sort -un | paste -sd, | sed 's/^/[/;s/$/]/')" >> "$GITHUB_OUTPUT"
+  go:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        n: ${{ fromJson(needs.plan.outputs.jobs) }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: c
+        uses: actions/cache/restore@v4
+        with: { path: ~/bl, key: blender-4.5.11-hbm-2 }
+      - run: bash ./setup.sh
+      - if: steps.c.outputs.cache-hit != 'true' && matrix.n == 1
+        uses: actions/cache/save@v4
+        with: { path: ~/bl, key: blender-4.5.11-hbm-2 }
+      - run: bash ./job.sh ${{ matrix.n }}

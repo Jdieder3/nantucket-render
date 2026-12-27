@@ -1283,3 +1283,14 @@ Fra:1 Mem:1977.93M (Peak 2222.07M) | Time:02:07.11 | Remaining:02:44.54 | Mem:14
 Fra:1 Mem:1977.93M (Peak 2222.07M) | Time:02:35.18 | Remaining:02:15.42 | Mem:1467.19M, Peak:1583.37M | Scene, ViewLayer | Sample 21/40
 Fra:1 Mem:1977.93M (Peak 2222.07M) | Time:03:02.82 | Remaining:01:46.39 | Mem:1467.19M, Peak:1583.37M | Scene, ViewLayer | Sample 25/40
 Fra:1 Mem:1977.93M (Peak 2222.07M) | Time:03:30.14 | Remaining:01:17.62 | Mem:1467.19M, Peak:1583.37M | Scene, ViewLayer | Sample 29/40
+Fra:1 Mem:1977.93M (Peak 2222.07M) | Time:03:51.29 | Remaining:00:56.44 | Mem:1467.19M, Peak:1583.37M | Scene, ViewLayer | Sample 32/40
+Fra:1 Mem:1977.93M (Peak 2222.07M) | Time:04:18.91 | Remaining:00:28.15 | Mem:1467.19M, Peak:1583.37M | Scene, ViewLayer | Sample 36/40
+Fra:1 Mem:1996.37M (Peak 2222.07M) | Time:04:49.19 | Mem:1467.19M, Peak:1583.37M | Scene, ViewLayer | Sample 40/40
+Fra:1 Mem:1996.37M (Peak 2222.07M) | Time:04:49.19 | Mem:1467.19M, Peak:1583.37M | Scene, ViewLayer | Finished
+Saved: '/home/runner/work/_temp/out/f0302.exr'
+Time: 04:49.24 (Saving: 00:00.03)
+
+[1368 s] f0302 rendered in 289 s 0.71 MB
+
+Blender quit
+exit 0 after 1370 s

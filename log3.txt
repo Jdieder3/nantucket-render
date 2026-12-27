@@ -401,3 +401,5 @@ Fra:1 Mem:1557.61M (Peak 1816.72M) | Time:00:05.66 | Remaining:07:23.05 | Mem:10
 Fra:1 Mem:1557.61M (Peak 1816.72M) | Time:00:26.72 | Remaining:06:40.12 | Mem:1072.03M, Peak:1203.19M | Scene, ViewLayer | Sample 9/160
 Fra:1 Mem:1557.61M (Peak 1816.72M) | Time:00:47.93 | Remaining:06:19.01 | Mem:1072.03M, Peak:1203.19M | Scene, ViewLayer | Sample 17/160
 Fra:1 Mem:1557.61M (Peak 1816.72M) | Time:01:09.33 | Remaining:05:58.85 | Mem:1072.03M, Peak:1203.19M | Scene, ViewLayer | Sample 25/160
+Terminated
+exit 143 after 574 s

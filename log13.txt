@@ -1242,3 +1242,13 @@ Fra:1 Mem:2084.36M (Peak 2221.98M) | Time:11:10.49 | Remaining:01:34.62 | Mem:15
 Fra:1 Mem:2084.36M (Peak 2221.98M) | Time:11:29.53 | Remaining:01:15.71 | Mem:1575.02M, Peak:1584.69M | Scene, ViewLayer | Sample 36/40
 Fra:1 Mem:2084.36M (Peak 2221.98M) | Time:11:48.73 | Remaining:00:56.80 | Mem:1575.02M, Peak:1584.69M | Scene, ViewLayer | Sample 37/40
 Fra:1 Mem:2084.36M (Peak 2221.98M) | Time:12:07.34 | Remaining:00:37.85 | Mem:1575.02M, Peak:1584.69M | Scene, ViewLayer | Sample 38/40
+Fra:1 Mem:2084.36M (Peak 2221.98M) | Time:12:26.27 | Remaining:00:18.92 | Mem:1575.02M, Peak:1584.69M | Scene, ViewLayer | Sample 39/40
+Fra:1 Mem:2147.64M (Peak 2242.57M) | Time:13:08.25 | Mem:1575.02M, Peak:1584.69M | Scene, ViewLayer | Sample 40/40
+Fra:1 Mem:2147.64M (Peak 2242.57M) | Time:13:08.25 | Mem:1575.02M, Peak:1584.69M | Scene, ViewLayer | Finished
+Saved: '/home/runner/work/_temp/out/f0299.exr'
+Time: 13:08.39 (Saving: 00:00.11)
+
+[4838 s] f0299 rendered in 788 s 1.29 MB
+
+Blender quit
+exit 0 after 4839 s

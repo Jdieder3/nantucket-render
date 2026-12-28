@@ -1,6 +1,6 @@
 #!/bin/bash
 # pool.sh n : a render machine that stays for a while. looks every few seconds for new work on branch q/ID, draws its pieces, pushes them, leaves when nobody has needed it for a while
-set -u; N=$1; ROOT=$PWD; ID=$(sed -n 1p pool.txt); IDLE=$(sed -n 3p pool.txt); LIFE=$(sed -n 4p pool.txt); T0=$(date +%s)
+set -u; ROOT=$PWD; ID=$(sed -n 1p pool.txt); OFF=$(sed -n 5p pool.txt); N=$(( $1 + ${OFF:-0} )); IDLE=$(sed -n 3p pool.txt); LIFE=$(sed -n 4p pool.txt); T0=$(date +%s)
 command -v ffmpeg >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg >/dev/null; }
 W=$RUNNER_TEMP/w; mkdir -p $W/{tasks,jobs,lock,seg,xid}; cat a/p.* | xz -dc -T2 | tar xf - -C $W; [ -d b ] && cp -r b/. $W/; for d in c t t2; do [ -d $d ] && cat $d/p.* | xz -dc -T2 | tar xf - -C $W; done; for d in x/*/; do [ -d "$d" ] && { cat ${d}p.* | xz -dc -T2 | tar xf - -C $W; cp ${d}id $W/xid/$(basename $d); }; done
 git config user.name render; git config user.email render@users.noreply.github.com

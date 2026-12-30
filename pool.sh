@@ -18,7 +18,8 @@ while true; do now=$(date +%s); [ $((now-T0)) -gt $LIFE ] && [ -z "$(ls $W/jobs)
  s=$(git ls-remote origin refs/heads/q/$ID 2>/dev/null | cut -f1)
  if [ -n "$s" ] && [ "$s" != "$last" ]; then if git fetch -q --depth 1 origin $s; then last=$s; F=$(git rev-parse FETCH_HEAD)
    for x in $(git ls-tree --name-only $F x/ 2>/dev/null); do b=$(basename $x); git show $F:$x/id > $W/xid.new; cmp -s $W/xid.new $W/xid/$b || { rm -rf $W/xt; mkdir $W/xt; git archive $F $x | tar xf - -C $W/xt; cat $W/xt/$x/p.* | xz -dc -T2 | tar xf - -C $W; cp $W/xid.new $W/xid/$b; rm -rf $W/xt; }; done
+   for r in $(git show $F:kill 2>/dev/null); do for j in $(ls $W/jobs 2>/dev/null); do [ -d $W/lock/$j ] || { [ "$(cut -d' ' -f1 $W/jobs/$j)" = "$r" ] && rm -f $W/jobs/$j; }; done; mkdir -p $W/tasks/$r; done
    for r in $(git ls-tree --name-only $F t/ 2>/dev/null); do r=${r#t/}; [ -d $W/tasks/$r ] && continue; mkdir -p $W/tn; git archive $F t/$r | tar xf - -C $W/tn; chmod +x $W/tn/t/$r/nb; mv $W/tn/t/$r $W/tasks/$r; : > $W/tree.$r; h=$(sha1sum $W/tasks/$r/nb | cut -c1-20); if [ -e $W/bin/$h ]; then ln -f $W/bin/$h $W/tasks/$r/nb; else ln $W/tasks/$r/nb $W/bin/$h; fi
-     while read -r n id f c w k; do [ "$n" = "$N" ] || continue; seq=$((seq+1)); echo "$r $id $f $c $w $k" > $W/j.tmp; mv $W/j.tmp $W/jobs/${seq}_$id; done < $W/tasks/$r/plan.txt; echo "work: $r"; done; fi; idle=$now; fi
+     pri=$(grep -c "^PRI=1" $W/tasks/$r/fmt.txt); while read -r n id f c w k; do [ "$n" = "$N" ] || continue; seq=$((seq+1)); echo "$r $id $f $c $w $k" > $W/j.tmp; mv $W/j.tmp $W/jobs/$([ $pri = 1 ] && echo 0)${seq}_$id; done < $W/tasks/$r/plan.txt; echo "work: $r"; done; fi; idle=$now; fi
  [ -n "$(ls $W/jobs)" ] && idle=$now; [ $((now-idle)) -gt $IDLE ] && break; [ $((now%600)) -lt 4 ] && echo "disk: $(df -BM --output=avail $W | tail -1 | tr -d ' ') free"; sleep 4; done
 touch $W/stop; wait; git push -q origin :refs/heads/pool/$ID/$N; echo "left after $(( $(date +%s)-T0 )) s"
